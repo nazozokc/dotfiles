@@ -323,11 +323,11 @@
     "dropbar.nvim": {
       "flake": false,
       "locked": {
-        "lastModified": 1795876963,
-        "narHash": "sha256-oi6D6QTpsM9XGciJ3ze592I9pUm/QTl3ItBTMjlbu5c=",
+        "lastModified": 1795882768,
+        "narHash": "sha256-1j+92MuUmtXyE6zpxe7nRf9CMeJ9oedy7XUzcOmojaU=",
         "owner": "Bekaboo",
         "repo": "dropbar.nvim",
-        "rev": "5da4e6a79da5926bf112e4ff69fb9b657d600795",
+        "rev": "3b82a6fe9a3b600c7f897df90a562ff44f58f4f5",
         "type": "github"
       },
       "original": {
@@ -1347,11 +1347,11 @@
     "nvim-treesitter": {
       "flake": false,
       "locked": {
-        "lastModified": 1795272915,
-        "narHash": "sha256-30qOzooNxnslxwWZ1nNo59beAn5FVOCutBNLkvd1uzI=",
+        "lastModified": 1795880934,
+        "narHash": "sha256-ETQM2m58gDcIpow2ooe4K8PGBhyVIftuUmGrMqJAvTE=",
         "owner": "nvim-treesitter",
         "repo": "nvim-treesitter",
-        "rev": "52773f0d13a0c11d0c3ef33c14ab6ecc1c17148b",
+        "rev": "2d797b8323dc163566f3d7db9e3511af3d5cb637",
         "type": "github"
       },
       "original": {
