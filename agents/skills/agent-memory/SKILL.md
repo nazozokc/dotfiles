@@ -29,7 +29,7 @@ This is reinforced by the injected rule `opencode/rules/memory-save.md`.
 
 ## Purpose
 
-This skill enables the agent to persist important knowledge across sessions by writing one JSON object per file to `~/ghq/github.com/nazozokc/agent-memory/<category>/<date>-<summary>-<agent>.jsonl`.
+This skill enables the agent to persist important knowledge across sessions by writing one JSON object per file to `~/ghq/github.com/nazozokc/agent-memory/<category>/<date>-<summary>-<agent>.json`.
 
 ## When to Use
 
@@ -48,32 +48,32 @@ This skill enables the agent to persist important knowledge across sessions by w
 
 ## Directory Structure
 
-Memories are stored as **JSON** (`.jsonl` extension) — one directory per category, one file per memory. Each file holds a single JSON object.
+Memories are stored as **JSON** (`.json` extension) — one directory per category, one file per memory. Each file holds a single JSON object.
 
 ```
 ~/ghq/github.com/nazozokc/agent-memory/
 ├── patterns/                   # Reusable code/design patterns
-│   └── 2026-09-15-日付セル状態判定-core-opencode.jsonl
+│   └── 2026-09-15-日付セル状態判定-core-opencode.json
 ├── preferences/                # User preferences, coding conventions
 ├── lessons/                    # Lessons from errors, anti-patterns
 ├── commands/                   # Useful CLI commands, shortcuts
 ├── context/                    # Project structure, environment knowledge
-└── <category>/                 # Agent creates new categories as needed
-    └── <YYYY-MM-DD>-<要約20文字以内>-<agent>.jsonl
+└── <category>/                 # One of the five fixed categories only
+    └── <YYYY-MM-DD>-<要約20文字以内>-<agent>.json
 ```
 
-If no existing category fits, the agent must create a new directory with a descriptive name.
+Categories are limited to the five listed above; do not create new directories.
 
 ## File Naming
 
-Each memory file is named `YYYY-MM-DD-<summary>-<agent>.jsonl`:
+Each memory file is named `YYYY-MM-DD-<summary>-<agent>.json`:
 
-- `<YYYY-MM-DD>` — `created` field (e.g., `2026-09-15`)
+- `<YYYY-MM-DD>` — date portion of `created` (e.g., `2026-09-15` from `2026-09-15T09:00:00Z`)
 - `<summary>` — title trimmed to **20 characters or fewer** at a natural boundary (spaces, dashes). Lowercase-friendly, no awkward characters (backticks, quotes, `+`, etc.)
 - `<agent>` — agent instance that created the memory (e.g., `opencode`, `codex`, `claude`)
 - If a filename would collide, append a numeric suffix (`-2`, `-3`, ...)
 
-Example: `2026-09-15-日付セル状態判定-core-集約-opencode.jsonl`
+Example: `2026-09-15-日付セル状態判定-core-集約-opencode.json`
 
 ## File Schema
 
@@ -84,7 +84,7 @@ Each file contains a single-line JSON object. **No embedded raw newlines** — e
   "id": "2026-09-15-calendar-cell-state-core-codex",
   "category": "patterns",
   "tags": ["typescript-calendar-lib", "refactor", "core"],
-  "created": "2026-09-15",
+  "created": "2026-09-15T09:00:00Z",
   "agent": "codex",
   "title": "日付セル状態判定の core 集約",
   "summary": "React/Svelte の日付セル状態判定を core へ集約するパターン",
@@ -94,10 +94,10 @@ Each file contains a single-line JSON object. **No embedded raw newlines** — e
 
 ### Fields
 
-- `id` (string): Unique identifier `YYYY-MM-DD-<session>-<agent>` (e.g., `2026-09-15-calendar-cell-state-core-codex`). `<session>` derives from the task topic, `<agent>` is the agent instance (e.g., `opencode`, `codex`, `claude`).
-- `category` (string): Directory name (e.g., `patterns`).
+- `id` (string): Unique identifier `YYYY-MM-DD-<session>-<agent>` (e.g., `2026-09-15-calendar-cell-state-core-codex`). `<session>` derives from the task topic, `<agent>` is the agent instance (e.g., `opencode`, `codex`, `claude`). Date portion comes from `created`.
+- `category`: One of `"lessons" | "patterns" | "context" | "commands" | "preferences"` (fixed set — no new categories).
 - `tags` (array of strings): Keywords for retrieval. Use lowercase, kebab-case. Include both broad and specific terms.
-- `created` (string): ISO 8601 date (`YYYY-MM-DD`).
+- `created` (string): ISO 8601 datetime (e.g., `2026-09-15T09:00:00Z`).
 - `agent` (string): Agent instance that created the memory.
 - `title` (string): Short title of the memory.
 - `summary` (string): One-line description of what this memory contains.
@@ -111,11 +111,11 @@ At the START of every conversation:
 2. Extract relevant keywords from the task
 3. Grep for keywords across all memory files (each file is one self-contained JSON object, so the match line IS the memory):
    ```bash
-   grep -rh "keyword" ~/ghq/github.com/nazozokc/agent-memory/*/*.jsonl
+   grep -rh "keyword" ~/ghq/github.com/nazozokc/agent-memory/*/*.json
    ```
    For structured filtering (e.g., tag match or category scoping), use `jq`:
    ```bash
-   jq -r 'select(.tags[] | contains("keyword")) | "## " + .title + "\n" + .content' ~/ghq/github.com/nazozokc/agent-memory/*/*.jsonl
+   jq -r 'select(.tags[] | contains("keyword")) | "## " + .title + "\n" + .content' ~/ghq/github.com/nazozokc/agent-memory/*/*.json
    ```
    For file listing by named summary, use `ls`/glob against the filename itself.
 4. Read matching lines to inform the current session
@@ -125,19 +125,19 @@ At the START of every conversation:
 
 When deciding to save a memory:
 
-1. **Determine category**: Choose an existing directory or create a new one
+1. **Determine category**: Choose one of the five fixed categories (`lessons`, `patterns`, `context`, `commands`, `preferences`)
 2. **Generate id**: `YYYY-MM-DD-<session>-<agent>` (see File Schema)
 3. **Write one JSON object** to a new file (never modify or delete existing files):
 
    ```bash
-   cat > ~/ghq/github.com/nazozokc/agent-memory/patterns/2026-09-15-日付セル状態判定-core-opencode.jsonl <<'EOF'
-   {"id": "2026-09-15-...", "category": "patterns", "tags": [...], "created": "2026-09-15", "agent": "...", "title": "...", "summary": "...", "content": "..."}
+   cat > ~/ghq/github.com/nazozokc/agent-memory/patterns/2026-09-15-日付セル状態判定-core-opencode.json <<'EOF'
+   {"id": "2026-09-15-...", "category": "patterns", "tags": [...], "created": "2026-09-15T09:00:00Z", "agent": "...", "title": "...", "summary": "...", "content": "..."}
    EOF
    ```
 
-   - Filename: `<created>-<title 20文字以内>-<agent>.jsonl` (see File Naming)
+   - Filename: `<YYYY-MM-DD from created>-<title 20文字以内>-<agent>.json` (see File Naming)
    - The object MUST be valid single-line JSON: escape `"` as `\"` and newlines as `\n`
-   - Validate after writing when in doubt: `jq empty ~/ghq/github.com/nazozokc/agent-memory/<category>/<filename>.jsonl`
+   - Validate after writing when in doubt: `jq empty ~/ghq/github.com/nazozokc/agent-memory/<category>/<filename>.json`
 
 4. **Do NOT git commit/push**: This skill is write-only. The user manages the repo separately.
 
