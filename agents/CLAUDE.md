@@ -76,3 +76,7 @@ Always refer to this skill at the START of every conversation to retrieve releva
 ## ./skills/merge-main/SKILL.md
 
 Always refer to this skill when merging main branch into current branch.
+
+## ./skills/github-release-note/SKILL.md
+
+Always refer to this skill when writing release notes or generating a changelog from git history.

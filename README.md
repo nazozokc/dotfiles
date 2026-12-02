@@ -261,13 +261,14 @@ Nix store の GC は systemd ユーザタイマー (`nix-store-gc`) が週1で�
 - **エディタ**: Neovim, VSCode
 - **プロンプト**: starship
 - **CLIツール**: Nix によるパッケージ管理。`nix/modules/home/packages/` 配下で分類 (`base/`, `dev/`, `ai/`, `gui/`, `experimental/`)
-  - **base**: jq, curl, zoxide, fd, eza, tmux, yazi, gh, ghq, jujutsu, docker, lazydocker, nix-tree, cachix, nh など
+  - **base**: jq, curl, zoxide, fd, eza, ghq, docker, lazydocker, nix-tree, cachix, nh など（gh / tmux / yazi / jujutsu は programs モジュールが導入）
   - **dev**: nodejs_latest, bun, deno, rustc, go, jdk, clang, efm-langserver など
   - **ai**: ollama, opencode, codex, claude-code, claude-monitor, agent-canvas (OpenHands) など
   - **gui**: vscode, audacity, spotify, discord, google-chrome など (x86_64-linux 固有で tor-browser / macOS 固有で obsidian, raycast, vscodium)
   - **experimental**: pi-coding-agent, grok-cli, qwen-code
   - **Linux / WSL 共通**は `nix/lib/packages/shared.nix`（クリップボード / アーカイブ / nmap / fontconfig / gnupg / openssh / XDG / herdr）
 - **ターミナル**: wezterm, ghostty (Linux では nixGL で wrap して導入)
+- **AI エージェント**: opencode, Claude Code, Codex, pi, T3 Code (MCP / 権限 / subagent 定義は共通化)
 - **Home Manager**: dotfiles (`.config/*`), ホームディレクトリリンク管理
 - **Linux の OS 層**: system-manager が `/etc` (locale / sysctl / fcitx5 等) と systemd システムユニットを管理。config は `nix/modules/system/`
 - **NixOS**: `nixosConfigurations` (`nix/modules/nixos/` + `nix/hosts/<name>/`。Hyprland / polkit / Bluetooth / Docker / UPower / fstrim / nix store GC・optimise 等。hostName・ブートローダ・ディスクはホスト側)
@@ -284,7 +285,7 @@ Nix store の GC は systemd ユーザタイマー (`nix-store-gc`) が週1で�
 
 ## 運用ルール（品質ゲート）
 
-- PR では **Nix Flake Check**（`nix flake check`）を必須とします（`flake check` は deadnix/statix/my-scripts/nu-check/typos のチェックを含みます）。
+- PR では **Nix Flake Check**（`nix flake check`）を必須とします（`flake check` は deadnix/statix/my-scripts/nu-check/typos/pi-check のチェックを含みます）。
 - treefmt の整形差分は専用ジョブ（`nix fmt -- --ci`）で検証します。
 - ローカルでも PR 前に次を実行してください。
 
@@ -296,7 +297,7 @@ nix fmt -- --ci  # 必要に応じて自動フォーマット（treefmt）
 **補助チェック（個別実行）**
 
 - typos のみ: `nix build .#checks.x86_64-linux.typos --print-build-logs`
-- lint のみ: `nix build .#checks.x86_64-linux.deadnix .#checks.x86_64-linux.statix .#checks.x86_64-linux.nu-check --print-build-logs`
+- lint のみ: `nix build .#checks.x86_64-linux.deadnix .#checks.x86_64-linux.statix .#checks.x86_64-linux.nu-check .#checks.x86_64-linux.pi-check --print-build-logs`
 
 ## ユーザー名
 
