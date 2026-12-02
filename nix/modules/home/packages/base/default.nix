@@ -18,16 +18,12 @@ with pkgs;
   onefetch
   eza
   which
-  tmux
   uv
   ncdu
   tldr
   pet
   just
   dig
-
-  # filer
-  yazi
 
   # nix
   nix-tree
@@ -41,10 +37,8 @@ with pkgs;
   lazydocker
 
   # github
-  gh
   ghq
   git-wt
-  jujutsu
   gitui
   git-secrets
   ghgrab

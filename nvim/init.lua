@@ -96,7 +96,8 @@ local lazyOpts = {
 	git = {
 		timeout = 600,
 	},
-	install = { enabled = false },
+	-- Nix 管理時だけ自動 clone を止める。非 Nix の fallback は従来通り入れる。
+	install = { missing = not nixPlugins },
 	checker = { enabled = false },
 	change_detection = { enabled = false },
 }
@@ -109,7 +110,8 @@ if nixPlugins then
 	--
 	-- farm に無いプラグインは fallback で通常の root
 	-- (stdpath("data")/lazy) へ落ちる。
-	-- 現在は Nix 管理外の swagger-preview.nvim だけが这条路を使う。
+	-- 全プラグインが farm にあるため、通常この路は使われない。
+	-- 落ちたものも install.missing = false で自動 clone されない。
 	lazyOpts.dev = {
 		-- 全プラグインを対象にする
 		patterns = { "." },

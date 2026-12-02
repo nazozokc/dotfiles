@@ -55,13 +55,15 @@ Linux / macOS は `base/default.nix`、WSL は `nix/modules/wsl/packages.nix` �
 基礎 CLI ツール。全環境でインストールされる。
 
 - **シェル**: nushell, zsh
-- **CLI**: jq, curl, wget, zoxide, fd, tree, btop, fastfetch, onefetch, eza, which, tmux, uv, ncdu, tldr, pet, just, dig
-- **ファイラー**: yazi
+- **CLI**: jq, curl, wget, zoxide, fd, tree, btop, fastfetch, onefetch, eza, which, uv, ncdu, tldr, pet, just, dig
 - **Nix**: nix-tree, cachix, niv, nix-output-monitor, nh
 - **Docker**: docker, lazydocker
-- **Git/GitHub**: gh, ghq, git-wt, jujutsu, gitui, git-secrets, ghgrab
+- **Git/GitHub**: ghq, git-wt, gitui, git-secrets, ghgrab
 - **ユーティリティ**: presenterm, trash-cli
 - **その他**: rename, inetutils, comma, aria2, mise, tokei, my-scripts
+
+`gh` / `tmux` / `yazi` / `jujutsu` は `packages/` ではなく
+`programs/<name>` モジュールが `home.packages` に追加する。
 
 `cmake` は `dev` のビルドツール側だけ。`bitwarden-cli` は
 `nix/overlays/bitwarden-cli.nix` が Darwin ビルドを補修する。
@@ -72,7 +74,7 @@ Linux / macOS は `base/default.nix`、WSL は `nix/modules/wsl/packages.nix` �
 
 - **汎用**: prettier, telescope
 - **JavaScript/TypeScript**: nodejs_latest, bun, deno, yarn, pnpm
-  - TypeScript / JavaScript の LSP は `typescript-language-server` ではなく **TypeScript 7 内蔵の LSP** を使う。`pkgs.typescript` は TS7（Go ネイティブ実装）で `tsserver` を持たないため、`nix/overlays/typescript.nix` が `tsc --lsp --stdio` 用の `tsgo` をパッケージとして定義し、nvim（`programs/neovim` の `extraPackages`）と opencode（`programs/opencode` の `lsp.typescript`）がそれを使う
+  - TypeScript / JavaScript の LSP は `typescript-language-server` ではなく **TypeScript 7 内蔵の LSP** を使う。`pkgs.typescript` は TS7（Go ネイティブ実装）で `tsserver` を持たないため、`nix/overlays/typescript.nix` が `tsc --lsp --stdio` 用の `tsgo` をパッケージとして定義し、nvim（`programs/nvim` の `extraPackages`）と opencode（`programs/opencode` の `lsp.typescript`）がそれを使う
 - **Rust**: rustc, rust-analyzer
 - **Nix**: nil, nixd, nixfmt
 - **Go**: go, go-tools
@@ -297,6 +299,7 @@ nix/
 │   │       ├── bun/                   # bun (BUN_INSTALL 系を XDG 準拠に固定)
 │   │       ├── claude-code/           # Claude Code
 │   │       ├── cmux/                  # cmux (tmux ラッパー)
+│   │       ├── codex/                 # Codex (CLI エージェント)
 │   │       ├── direnv.nix             # direnv
 │   │       ├── docker/                # Docker
 │   │       ├── fish/                  # fish シェル
@@ -313,8 +316,10 @@ nix/
 │   │       │       └── default.nix     # farm 生成 (nvim/nvim-plug-manage/flake.lock が入力)
 │   │       ├── ollama/                # Ollama (ローカル LLM)
 │   │       ├── opencode/              # OpenCode (AI エージェント)
+│   │       ├── pi/                    # pi コーディングエージェント
 │   │       ├── sops/                  # sops-nix (シークレット管理)
 │   │       ├── starship/              # Starship プロンプト
+│   │       ├── t3code/                # T3 Code (エージェント設定)
 │   │       ├── tmux/                  # tmux
 │   │       ├── vscode/                # VSCode 設定
 │   │       ├── yazi/                  # yazi (ファイラー)
@@ -362,9 +367,12 @@ nix/
 │   ├── bitwarden-cli.nix              # Bitwarden CLI
 │   ├── compiler-rt.nix                # compiler-rt
 │   ├── fish-plugins.nix               # fish プラグイン
+│   ├── haskell.nix                    # hadolint 依存の jailbreak
+│   ├── mcp/                           # MCP サーバー定義・権限の共通設定
 │   ├── my-scripts.nix                 # packages/ を PATH 上のコマンドとして提供
 │   ├── node-packages.nix              # Node.js パッケージ
-│   ├── pipx.nix                       # pipx
+│   ├── python-packages.nix            # posthog (mcp 2.x) の復活
+│   ├── rust-packages.nix              # presenterm の oniguruma 補修
 │   └── typescript.nix                 # TS7 内蔵 LSP (tsgo)
 ├── README.md                          # このファイル
 └── AGENTS.md                          # AI エージェント用メモリ
@@ -964,12 +972,12 @@ flake.nix                                 # 配線のみ (inputs / imports / 設
 ### CI品質ゲート
 
 - PR の必須チェックは `nix flake check` と `nix fmt -- --ci`（Linux / macOS 両方で実行）。
-  - `flake check` には deadnix / statix / my-scripts / nu-check / typos の各チェックが含まれます。treefmt は `nix fmt -- --ci` の専用ジョブで検証します。
+  - `flake check` には deadnix / statix / my-scripts / nu-check / typos / pi-check の各チェックが含まれます。treefmt は `nix fmt -- --ci` の専用ジョブで検証します。
 - 補助チェックとして個別に実行する場合は以下のようにします。
 
 ```bash
 nix build .#checks.x86_64-linux.typos --print-build-logs
-nix build .#checks.x86_64-linux.deadnix .#checks.x86_64-linux.statix .#checks.x86_64-linux.nu-check --print-build-logs
+nix build .#checks.x86_64-linux.deadnix .#checks.x86_64-linux.statix .#checks.x86_64-linux.nu-check .#checks.x86_64-linux.pi-check --print-build-logs
 ```
 
 ### sops-nix シークレット運用
