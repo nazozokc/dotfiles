@@ -96,7 +96,8 @@ local lazyOpts = {
 	git = {
 		timeout = 600,
 	},
-	install = { missing = false },
+	-- Nix 管理時だけ自動 clone を止める。非 Nix の fallback は従来通り入れる。
+	install = { missing = not nixPlugins },
 	checker = { enabled = false },
 	change_detection = { enabled = false },
 }
