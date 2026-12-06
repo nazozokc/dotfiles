@@ -819,11 +819,11 @@
     "mini.nvim": {
       "flake": false,
       "locked": {
-        "lastModified": 1796479650,
-        "narHash": "sha256-q22tUaHHTRuEqJEUllSTt0hetRE1G6V7xZRUBvcQMGA=",
+        "lastModified": 1796583336,
+        "narHash": "sha256-Kl96cp3rZDsrra2xPQ4Q64ZymS6Pa/I26o6GOPd6CEU=",
         "owner": "nvim-mini",
         "repo": "mini.nvim",
-        "rev": "0c217d265e70fa769ddd4f86d2d147134ed315a4",
+        "rev": "98b42cdb64ca6ab36ec4f5a623f983a9fd579a96",
         "type": "github"
       },
       "original": {
