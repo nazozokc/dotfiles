@@ -2322,11 +2322,11 @@
     "yazi.nvim": {
       "flake": false,
       "locked": {
-        "lastModified": 1796478186,
-        "narHash": "sha256-X8RQDw0woszBK6Q/4om2Lj7Ivf+BRSrATF5wEbnkKMQ=",
+        "lastModified": 1796608955,
+        "narHash": "sha256-RiJH6aaaTzHxnHhMow7gCYDfrFBtWgC2pzaAIle7G60=",
         "owner": "mikavilpas",
         "repo": "yazi.nvim",
-        "rev": "806bdbf6f98baf1dde8a4aa42c97a430f8ff63ce",
+        "rev": "99ef2d5c3d203e22c580e6d5ad40bc4b19c7bc10",
         "type": "github"
       },
       "original": {
