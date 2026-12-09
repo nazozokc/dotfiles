@@ -7,6 +7,10 @@ return {
 		"LazyGitFilter",
 		"LazyGitFilterCurrentFile",
 	},
+
+	key = {
+		{ "lzg", "<cmd>LazyGit<cr>" },
+	},
 	-- optional for floating window border decoration
 	dependencies = {
 		"nvim-telescope/telescope.nvim",
