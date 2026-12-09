@@ -14,15 +14,10 @@ in
     ./keybindings.nix
   ];
 
-  xdg.configFile = {
-    "pi/agent/extensions/codex-usage.ts".source = ./extensions/codex-usage.ts;
-    "pi/agent/extensions/editor.ts".source = ./extensions/editor.ts;
-    "pi/agent/extensions/nazozokc-pi".source = ./extensions/nazozokc-pi;
-    "pi/agent/extensions/agent-modes".source = ./extensions/agent-modes;
-    "pi/agent/extensions/parallel-agents".source = ./extensions/parallel-agents;
-    "pi/agent/extensions/git".source = ./extensions/git;
-    "pi/agent/extensions/shared".source = ./extensions/shared;
-  };
+  # 拡張は 1 つのディレクトリとして置く。agent-modes / parallel-agents が
+  # ../shared/agent-mode-bus.ts を相対 import するため、個別に store へ入れると
+  # 実体が別々の store path に分かれ、起動時に module not found になる。
+  xdg.configFile."pi/agent/extensions".source = ./extensions;
 
   # グローバル指示
   home.file.".pi/agent/AGENTS.md" = {
