@@ -19,11 +19,11 @@
     "LuaSnip": {
       "flake": false,
       "locked": {
-        "lastModified": 1779224266,
-        "narHash": "sha256-5Dm5maKjGcduew/cUZTWeyyVEgpZ0OpoVdMRYEw8Li0=",
+        "lastModified": 1796853485,
+        "narHash": "sha256-j4Y8VweQeHlj4XvnR5gcbYkJDD6kE4CvPQbb82gFegM=",
         "owner": "L3MON4D3",
         "repo": "LuaSnip",
-        "rev": "0abc8f390b278c3b4aabc4c004ac8a088b65cf24",
+        "rev": "8f449f085441b134cc7c14f7b4cb55b881f6871a",
         "type": "github"
       },
       "original": {
@@ -51,11 +51,11 @@
     "aerial.nvim": {
       "flake": false,
       "locked": {
-        "lastModified": 1796224843,
-        "narHash": "sha256-oPPaRzM9aKHFPykaLk1TfbZiweoIzBNYd27lF0kPNcE=",
+        "lastModified": 1796848994,
+        "narHash": "sha256-ucfLAfIO2wzRcICridCwZak3gCdUCZEjdPtyvQ1bn14=",
         "owner": "stevearc",
         "repo": "aerial.nvim",
-        "rev": "fcc00b2bea7e831899087b7ba7cca073bcfe29cb",
+        "rev": "2f9fb98946b915c327e6d918508af53d59d9952a",
         "type": "github"
       },
       "original": {
@@ -211,11 +211,11 @@
     "conform.nvim": {
       "flake": false,
       "locked": {
-        "lastModified": 1796224964,
-        "narHash": "sha256-7Tqr/dUVjNHrQJmQMxil1orZqtpkI0bvvtgXZPVKTUU=",
+        "lastModified": 1796857379,
+        "narHash": "sha256-4DEh636DNtCnICt6j8OxUuvVFr+63lACRPm11zIfXn8=",
         "owner": "stevearc",
         "repo": "conform.nvim",
-        "rev": "3b3a6a296e1bb25ae31d7f41db53be7913a3ed82",
+        "rev": "a4938f667f36de219b97becb363c6d2296150ef2",
         "type": "github"
       },
       "original": {
@@ -1475,11 +1475,11 @@
     "oil.nvim": {
       "flake": false,
       "locked": {
-        "lastModified": 1796224341,
-        "narHash": "sha256-iKjzaHRbSZ2bJPHqGjCtZ8K7xAAa/MNJAwTdjunm4Ck=",
+        "lastModified": 1796850749,
+        "narHash": "sha256-n79GT75jLLSuobucmVujJoRGbmU4VDtIkafZdnYIPAw=",
         "owner": "stevearc",
         "repo": "oil.nvim",
-        "rev": "b01b38ee78db96404c139f6c8f50a44be55fe66e",
+        "rev": "a4f13bead0adbae0744ed8b9920144c9852e8a0f",
         "type": "github"
       },
       "original": {
@@ -1523,11 +1523,11 @@
     "overseer.nvim": {
       "flake": false,
       "locked": {
-        "lastModified": 1796224047,
-        "narHash": "sha256-bYpEMQjgt6tg905wExUQY63BqJoNWGtdhOCxNKVqREc=",
+        "lastModified": 1796849573,
+        "narHash": "sha256-lUxuVztCRH5EIeMOwNJG//qoVq5ZrlbtCLsIiL3xbA0=",
         "owner": "stevearc",
         "repo": "overseer.nvim",
-        "rev": "cee39c5d6f28285ea739c036f62a220555b09d59",
+        "rev": "0c2e3e4d78ef2a816a994389146ffcdeebb8938c",
         "type": "github"
       },
       "original": {
@@ -2226,11 +2226,11 @@
     "vim-test": {
       "flake": false,
       "locked": {
-        "lastModified": 1796742612,
-        "narHash": "sha256-yFlEt58iQbi6Q+qCJC8VeSHJdbizkTxM1XcQdizQX3Q=",
+        "lastModified": 1796813569,
+        "narHash": "sha256-PfWdvW9Dl0zK8+25VRTj9RiKZOgxhMW/HW8RxXzVFUE=",
         "owner": "vim-test",
         "repo": "vim-test",
-        "rev": "e50d4cd1c01b0fb8e946690a1df9658446dba3db",
+        "rev": "f931e6f3fc3f72c8b45e6e0a7e48beddc5fb029d",
         "type": "github"
       },
       "original": {
