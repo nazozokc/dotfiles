@@ -9,7 +9,7 @@ return {
 	},
 
 	key = {
-		{ "<leader>lz", "<cmd>LazyGit<cr>" },
+		{ "<leader>z", "<cmd>LazyGit<cr>" },
 	},
 	-- optional for floating window border decoration
 	dependencies = {

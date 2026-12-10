@@ -31,13 +31,6 @@ return {
 			end,
 			desc = "Recent Files",
 		},
-		{
-			"<leader>z",
-			function()
-				require("snacks").zen.toggle()
-			end,
-			desc = "Zen Mode",
-		},
 	},
 
 	opts = {
