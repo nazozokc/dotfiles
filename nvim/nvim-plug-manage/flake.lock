@@ -483,11 +483,11 @@
     "gitsigns.nvim": {
       "flake": false,
       "locked": {
-        "lastModified": 1796745777,
-        "narHash": "sha256-yTU+O/4vWkXpOLIRSQV95KR3YmsAfkgdidHqf1tcveA=",
+        "lastModified": 1796901606,
+        "narHash": "sha256-nfGu+DgGyotDTHUXXyp9G4ksVaxE4kk55jcMe1J9E1k=",
         "owner": "lewis6991",
         "repo": "gitsigns.nvim",
-        "rev": "c932f605baf74156ecfd2f6de4e498cdb815e310",
+        "rev": "18afa45c4ca6dc8aaf6dacaca7559fc5c290cb48",
         "type": "github"
       },
       "original": {
@@ -819,11 +819,11 @@
     "mini.nvim": {
       "flake": false,
       "locked": {
-        "lastModified": 1796743541,
-        "narHash": "sha256-aYupORqCypmpXxOZd/tiL0qZ6zN4S7sAB18QciTwlm0=",
+        "lastModified": 1796903467,
+        "narHash": "sha256-30eFn9EHQiDD+1OHlS+QaUJkKb5RCDUVHZpmVKqd+2c=",
         "owner": "nvim-mini",
         "repo": "mini.nvim",
-        "rev": "040748f045a874174257a79a5cb3ac3e4d74e3bf",
+        "rev": "76b6d4f51eaa6c0ff9c6ca3e4495076f2cf98316",
         "type": "github"
       },
       "original": {
@@ -1091,11 +1091,11 @@
     "nvim-dap": {
       "flake": false,
       "locked": {
-        "lastModified": 1789133830,
-        "narHash": "sha256-9T6EL8mZ1rddDXBNvkh68jQSKK1bhi73IvyD6v464x8=",
+        "lastModified": 1796917992,
+        "narHash": "sha256-Niy5bMAILa6TGH3uNyni7HGoiMdW4Zv4jdq5422R4i0=",
         "ref": "refs/heads/master",
-        "rev": "cfa2d58f4537aca6ca83e2de1a0d9f1491121264",
-        "revCount": 752,
+        "rev": "844fb68fb8716fb85e68e133668f4f195ac7aa5f",
+        "revCount": 754,
         "type": "git",
         "url": "https://codeberg.org/mfussenegger/nvim-dap"
       },
@@ -1986,11 +1986,11 @@
     "tiny-inline-diagnostic.nvim": {
       "flake": false,
       "locked": {
-        "lastModified": 1795634492,
-        "narHash": "sha256-c1EMkGk5jYh6WHhkzzm9w3Ebh4EEE4YxjZNDF9TxdJg=",
+        "lastModified": 1796900325,
+        "narHash": "sha256-6j29IJ7MtqCzz56ZKSB30js9fcfOZGBDN0MBEqYOpiU=",
         "owner": "rachartier",
         "repo": "tiny-inline-diagnostic.nvim",
-        "rev": "6e8ced487784ddc1e2dabf58a379b3d84b333b16",
+        "rev": "02804864ff560cf99be11ba4e5a0a7ef62f8593b",
         "type": "github"
       },
       "original": {
@@ -2226,11 +2226,11 @@
     "vim-test": {
       "flake": false,
       "locked": {
-        "lastModified": 1796813569,
-        "narHash": "sha256-PfWdvW9Dl0zK8+25VRTj9RiKZOgxhMW/HW8RxXzVFUE=",
+        "lastModified": 1796899702,
+        "narHash": "sha256-vsBxCJI6tHXCadAMFeJozvDnj1JyC9efNgINODDBMiA=",
         "owner": "vim-test",
         "repo": "vim-test",
-        "rev": "f931e6f3fc3f72c8b45e6e0a7e48beddc5fb029d",
+        "rev": "53ee39dd978021953dc583ad2231e6fa96f0e0bc",
         "type": "github"
       },
       "original": {
