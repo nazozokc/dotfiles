@@ -19,6 +19,7 @@ in
       "./extensions/agent-modes"
       "./extensions/parallel-agents"
       "./extensions/git"
+      "./extensions/clear"
     ];
     defaultThinkingLevel = "high";
     theme = "system";

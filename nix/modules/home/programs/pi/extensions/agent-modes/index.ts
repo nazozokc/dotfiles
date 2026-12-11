@@ -26,6 +26,9 @@ import type {
   ExtensionAPI,
   ExtensionContext,
 } from "@earendil-works/pi-coding-agent";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { homedir } from "node:os";
+import { join } from "node:path";
 
 import { planMode } from "./plan.ts";
 import { buildMode } from "./build.ts";
@@ -80,6 +83,25 @@ function statusText(ctx: ExtensionContext, name: string): string {
 }
 
 export default function agentModesExtension(pi: ExtensionAPI): void {
+  const statePath = join(homedir(), ".pi", "agent", "state.json");
+
+  const persist = async (ctx: ExtensionContext): Promise<void> => {
+    try {
+      await mkdir(join(homedir(), ".pi", "agent"), { recursive: true });
+      await writeFile(
+        statePath,
+        JSON.stringify({
+          model: ctx.model ? { provider: ctx.model.provider, id: ctx.model.id } : null,
+          thinkingLevel: ctx.thinkingLevel,
+          mode: currentMode,
+        }),
+        { mode: 0o600 },
+      );
+    } catch (error) {
+      console.error("Failed to save Pi state:", error);
+    }
+  };
+
   // Ask for approval before mutating tool calls, per the active mode.
   installToolConfirmation(pi, confirmationEnabled);
 
@@ -97,6 +119,7 @@ export default function agentModesExtension(pi: ExtensionAPI): void {
 
   const activate = (mode: AgentMode, ctx: ExtensionContext): void => {
     currentMode = mode;
+    void persist(ctx);
     const cfg = MODE_BY_NAME.get(mode);
     if (!cfg) return;
     applyMode(cfg);
@@ -105,6 +128,31 @@ export default function agentModesExtension(pi: ExtensionAPI): void {
     }
     ctx.ui.notify(cfg.notifyMessage, cfg.notifyType ?? "info");
   };
+
+  let restored = false;
+  const restore = async (ctx: ExtensionContext): Promise<void> => {
+    if (restored) return;
+    restored = true;
+    try {
+      const saved = JSON.parse(await readFile(statePath, "utf8")) as {
+        model?: { provider: string; id: string } | null;
+        thinkingLevel?: string;
+        mode?: AgentMode | null;
+      };
+      if (saved.mode && MODE_BY_NAME.has(saved.mode)) currentMode = saved.mode;
+      if (saved.thinkingLevel) pi.setThinkingLevel(saved.thinkingLevel as Parameters<typeof pi.setThinkingLevel>[0]);
+      if (saved.model && ctx.model?.provider === saved.model.provider && ctx.model.id === saved.model.id) {
+        await pi.setModel(ctx.model);
+      }
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== "ENOENT") {
+        console.error("Failed to restore Pi state:", error);
+      }
+    }
+  };
+
+  pi.on("session_shutdown", (_event, ctx) => persist(ctx));
+  pi.on("model_select", (_event, ctx) => persist(ctx));
 
   // Inject the active mode directive into the system prompt for every turn.
   pi.on("before_agent_start", (event) => {
@@ -116,7 +164,8 @@ export default function agentModesExtension(pi: ExtensionAPI): void {
   // resetExtensionUI() (session switch/fork/new, /reload) clears statuses, so
   // the indicator must be restored on every session start. Apply the mode's
   // tools again too, since the session may have been replaced.
-  pi.on("session_start", (_event, ctx) => {
+  pi.on("session_start", async (_event, ctx) => {
+    await restore(ctx);
     const cfg = currentMode ? MODE_BY_NAME.get(currentMode) : undefined;
     if (cfg) applyMode(cfg);
     if (ctx.mode === "tui") {

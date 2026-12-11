@@ -15,6 +15,7 @@ const paths = [
   "./extensions/agent-modes",
   "./extensions/parallel-agents",
   "./extensions/git",
+  "./extensions/clear",
 ];
 
 const result = await discoverAndLoadExtensions(paths, process.cwd());
@@ -64,6 +65,7 @@ const expected = {
   },
   "parallel-agents": { commands: [], tools: ["parallel"], shortcuts: [] },
   git: { commands: ["git"], tools: ["git"], shortcuts: [] },
+  clear: { commands: ["clear"], tools: [], shortcuts: [] },
 } as const;
 
 assert.deepEqual([...byName.keys()].sort(), Object.keys(expected).sort());
