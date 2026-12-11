@@ -99,11 +99,11 @@
     "claudecode.nvim": {
       "flake": false,
       "locked": {
-        "lastModified": 1796291749,
-        "narHash": "sha256-rfcXMSueS6w+Y9nl0KMyqt2Lvqt0A3CN9Vg4N1iGAtE=",
+        "lastModified": 1796988843,
+        "narHash": "sha256-adBdPvgAfyZatzHBOY0TJVbMZjk++aNWInhk43gOk/4=",
         "owner": "coder",
         "repo": "claudecode.nvim",
-        "rev": "b9a7edf6056c0e8995c75634f588413b3b83ac01",
+        "rev": "6af173e47e1480d14c2eb0b5b07e20aad5c1fbc8",
         "type": "github"
       },
       "original": {
@@ -675,11 +675,11 @@
     "lspsaga.nvim": {
       "flake": false,
       "locked": {
-        "lastModified": 1796711176,
-        "narHash": "sha256-g6HFkca52JuG0JpGHaFul6z0ktXkqX7qzvY/8gHOVck=",
+        "lastModified": 1796969723,
+        "narHash": "sha256-aZH1Ry9jYRV8i7+Ba6yWe42xTTBkzpOFcvkHaExJ5hw=",
         "owner": "nvimdev",
         "repo": "lspsaga.nvim",
-        "rev": "4ebacf8139dea3e63ab8b047f60f7dd1a9a92623",
+        "rev": "509a0f9ff1f9f976cdab2744393af4a265dca7d5",
         "type": "github"
       },
       "original": {
@@ -2274,11 +2274,11 @@
     "vscode-js-debug": {
       "flake": false,
       "locked": {
-        "lastModified": 1796421306,
-        "narHash": "sha256-6sE4dECrMX/C9t77XONFCQA7Da7ob5WFxKaFU66OTBk=",
+        "lastModified": 1796951331,
+        "narHash": "sha256-6FmwaCz+5bnPyIWIHUx5sF/H2cZ91GqB2CCMw9rqOuY=",
         "owner": "microsoft",
         "repo": "vscode-js-debug",
-        "rev": "b79c2a08771409e3157b505c9c64f0e5355a2bfe",
+        "rev": "2509223932b4728cba8e46a0934ef6b48302b45c",
         "type": "github"
       },
       "original": {
