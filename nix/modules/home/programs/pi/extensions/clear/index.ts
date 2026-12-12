@@ -13,7 +13,9 @@ export default function (pi: ExtensionAPI): void {
           if (model) {
             await pi.setModel(model);
           }
-          pi.setThinkingLevel(thinkingLevel);
+          if (thinkingLevel) {
+            pi.setThinkingLevel(thinkingLevel);
+          }
         },
       });
     },

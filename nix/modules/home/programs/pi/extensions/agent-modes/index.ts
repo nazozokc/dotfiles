@@ -91,7 +91,9 @@ export default function agentModesExtension(pi: ExtensionAPI): void {
       await writeFile(
         statePath,
         JSON.stringify({
-          model: ctx.model ? { provider: ctx.model.provider, id: ctx.model.id } : null,
+          model: ctx.model
+            ? { provider: ctx.model.provider, id: ctx.model.id }
+            : null,
           thinkingLevel: ctx.thinkingLevel,
           mode: currentMode,
         }),
@@ -140,10 +142,14 @@ export default function agentModesExtension(pi: ExtensionAPI): void {
         mode?: AgentMode | null;
       };
       if (saved.mode && MODE_BY_NAME.has(saved.mode)) currentMode = saved.mode;
-      if (saved.thinkingLevel) pi.setThinkingLevel(saved.thinkingLevel as Parameters<typeof pi.setThinkingLevel>[0]);
+      if (saved.thinkingLevel)
+        pi.setThinkingLevel(
+          saved.thinkingLevel as Parameters<typeof pi.setThinkingLevel>[0],
+        );
       if (saved.model) {
-        const model = pi.getAvailableModels().find(
-          (candidate) => candidate.provider === saved.model?.provider && candidate.id === saved.model?.id,
+        const model = ctx.modelRegistry.find(
+          saved.model.provider,
+          saved.model.id,
         );
         if (model) await pi.setModel(model);
       }
