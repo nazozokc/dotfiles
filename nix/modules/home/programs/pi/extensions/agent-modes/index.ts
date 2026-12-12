@@ -141,8 +141,11 @@ export default function agentModesExtension(pi: ExtensionAPI): void {
       };
       if (saved.mode && MODE_BY_NAME.has(saved.mode)) currentMode = saved.mode;
       if (saved.thinkingLevel) pi.setThinkingLevel(saved.thinkingLevel as Parameters<typeof pi.setThinkingLevel>[0]);
-      if (saved.model && ctx.model?.provider === saved.model.provider && ctx.model.id === saved.model.id) {
-        await pi.setModel(ctx.model);
+      if (saved.model) {
+        const model = pi.getAvailableModels().find(
+          (candidate) => candidate.provider === saved.model?.provider && candidate.id === saved.model?.id,
+        );
+        if (model) await pi.setModel(model);
       }
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code !== "ENOENT") {

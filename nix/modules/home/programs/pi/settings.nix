@@ -21,7 +21,7 @@ in
       "./extensions/git"
       "./extensions/clear"
     ];
-    defaultThinkingLevel = "high";
+    defaultThinkingLevel = "low";
     theme = "system";
     quietStartup = "header";
     tuiMode = "regular";
