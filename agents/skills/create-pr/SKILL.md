@@ -12,7 +12,7 @@ description: Template, notes, and procedure when creating a Pull Request
 
 ## Basic Rules
 
-- **Branch must be AI-agent**: PR from `AI-agent` → `main`
+- **Branch follows git-commit's policy**: one descriptive working branch per task, PR from that branch → `main` (see ../git-commit/SKILL.md)
 - **English only**: Titles and body must be in English
 - **1 PR = 1 purpose**: Do not mix unrelated changes
 - **All changes must be committed**: Confirm all changes are committed and pushed before creating a PR
@@ -64,7 +64,7 @@ chore: update flake.lock
 ```bash
 gh pr create \
   --base main \
-  --head AI-agent \
+  --head "$(git branch --show-current)" \
   --title "<type>: <summary>" \
   --body "$(cat <<'EOF'
 ## Summary
@@ -83,7 +83,8 @@ EOF
 
 ## Pre-creation Checklist
 
-- Run `gh pr list --base main --head AI-agent` — if an open PR exists, do not create a new one
+- Confirm you are on the task branch (`git branch --show-current`), named per ../git-commit/SKILL.md
+- Run `gh pr list --base main --head "$(git branch --show-current)"` — if an open PR exists, do not create a new one
 - If an existing PR is found, add commits to it instead
 
 ## Notes
