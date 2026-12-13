@@ -15,14 +15,35 @@ description: Rules for Git commits, pushes, and PR creation
 - **No Japanese in commits**: English only
 - **1 commit = 1 logical change**: Do not mix multiple different changes
 - **Meaningful granularity**: Split large changes
-- **Branch must always be AI-agent**: Always commit and push to AI-agent
+- **Descriptive branch names**: Name the working branch after the task
 - **Code review before committing**: See ../code-review/SKILL.md
 
 ## Branch Strategy
 
-- **Working branch**: Always use `AI-agent`
-- **PR target**: Merge `AI-agent` → `main`
-- **Branch creation**: If `AI-agent` doesn't exist, create it first
+- **Working branch**: Create one branch per task, named after that task's content
+- **PR target**: Merge the working branch → `main`
+- **Branch creation**: Create the branch before the first commit if it doesn't exist
+
+### Branch Naming
+
+Use the same `<type>` as the commit message, followed by a short kebab-case summary of the work:
+
+```
+<type>/<short-summary>
+```
+
+| type       | example branch                     |
+| ---------- | ---------------------------------- |
+| `feat`     | `feat/neovim-telescope-config`      |
+| `fix`      | `fix/fish-greeting-display`         |
+| `refactor` | `refactor/home-manager-modules`     |
+| `docs`     | `docs/git-commit-skill`             |
+| `chore`    | `chore/update-flake-lock`           |
+| `style`    | `style/format-nix-files`            |
+
+- Lowercase, kebab-case, English only
+- Keep it short but specific to the change
+- If the task spans several commits, use one branch for the whole task
 
 ## Commit Message Format
 
