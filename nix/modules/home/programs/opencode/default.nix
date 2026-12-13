@@ -25,6 +25,15 @@ in
 
       default_agent = "build";
 
+      # ローカル小モデル用プロバイダ。opencode v2 は providers (複数形)。
+      providers = {
+        ollama = {
+          settings = {
+            baseURL = "http://127.0.0.1:11434/v1";
+          };
+        };
+      };
+
       permission = permConfig.opencode;
 
       # mode を省略すると primary 扱いになり、built-in の subagent (explore/general)
@@ -35,6 +44,15 @@ in
           description = roles.build.description;
           steps = 20;
           prompt = roles.build.prompt;
+        };
+        # 1B クラス (qwen3:1.7b) 用。短い手順・少ないステップ・低 temperature。
+        small = {
+          mode = "primary";
+          description = "Small local model profile (qwen3:1.7b): short steps, few tools";
+          model = "ollama/qwen3:1.7b";
+          temperature = 0.2;
+          steps = 8;
+          prompt = roles.small.build.prompt;
         };
         dangerously-skip-permission = {
           mode = "primary";

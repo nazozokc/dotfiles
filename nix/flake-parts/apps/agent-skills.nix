@@ -153,6 +153,13 @@ in
                             continue
                           fi
 
+                          # 小モデルは長い指示に従えない。短く保つ。
+                          bytes=$(wc -c <"$f")
+                          if [ "$bytes" -gt 6000 ]; then
+                            echo "      [warn] $d: SKILL.md が $bytes bytes (推奨 6000 以下)"
+                            warned=$((warned + 1))
+                          fi
+
                           if [ "$name" != "$d" ]; then
                             echo "      [warn] $d: frontmatter の name は '$name'"
                             warned=$((warned + 1))

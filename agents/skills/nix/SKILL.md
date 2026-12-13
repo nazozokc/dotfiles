@@ -5,76 +5,105 @@ description: Guidelines when managing Nix configuration
 
 # Nix Operation Guidelines
 
-## Home-Manager Module Pattern
+## Procedure
+
+1. Read the target module and one sibling module with the same shape.
+2. Keep the change in the right layer: `nix/modules/home/programs/<name>/` for a
+   program config, `packages/<category>/` for a package, `nix/lib/` for a value.
+3. Evaluate before applying (below).
+4. New files must be visible to the flake: `git add -N <file>`.
+
+## Verify (this repo)
+
+```bash
+nix flake check --no-build          # evaluation / checks
+nix fmt -- --ci                     # treefmt (nixfmt, statix, deadnix)
+nix run .#config-update            # apply config only (no packages, no sudo)
+nix run .#switch                  # full apply (OS layer needs sudo)
+nix run .#agents-doctor -- --no-check  # AI config drift
+```
+
+Do not use `home-manager switch --flake` directly here; the apps handle the
+OS detection (system-manager / NixOS / WSL / darwin).
+
+## Module Pattern
 
 ```nix
-# Standard module structure used in this repo
 { config, pkgs, ... }: {
-  programs.<name> = {
-    enable = true;
-    # options...
+  dotfiles.programs.<name> = {
+    icon = "🔧";
+    note = "what it configures";
   };
+
+  xdg.configFile."<name>/config.json".text = builtins.toJSON { /* ... */ };
 }
 ```
 
-**Always verify with `home-manager switch --flake .#<host>` after changes.**
+- `programs-common.nix` imports program modules; do not edit it for a new file
+  unless the module is outside the common import set.
+- `dotfiles.programs` entries drive the "applied program configs" message.
+  `icon` must be one emoji; `note` is optional.
 
-## Adding a New Package
+## Common Mistakes
 
-```bash
-# 1. Add to home.packages or the appropriate programs.<name> block
-# 2. Run:
-home-manager switch --flake .#<host>
-# 3. Verify the binary is available:
-which <package>
+### `with pkgs;` at the top level
+
+It hides where names come from. Use explicit `pkgs.foo` or `inherit (pkgs) foo;`.
+
+### String interpolation of a shell variable
+
+In a `''` string, `''${` escapes Nix interpolation. `$var` alone is passed through.
+
+```nix
+''
+  config="''${HOME}/.config/foo"
+  echo "$config"        # shell
+  echo ${pkgs.jq}/bin/jq # Nix
+''
 ```
 
-## Common Pitfalls
+### Overwriting a whole attrset
 
-- Do not use `with pkgs;` at the top level — it pollutes scope and makes deps unclear
-- Avoid `pkgs.writeShellScriptBin` for complex scripts — use a dedicated derivation instead
-- If a build fails with 'untrusted substituter', check `nix.conf` or pass `--accept-flake-config`
+Merge, do not replace, when another module may define the same option:
 
-## flake.lock Update Procedure
+```nix
+# bad
+fishPlugins = myPlugins;
 
-```bash
-# 1. Run update (only if this command is defined in the flake)
-nix run .#update
-
-# 2. Stage changes
-git add .
-
-# 3. Commit (English only)
-<type>: <summary>
-
-# 4. Push to remote
-git push
+# good
+fishPlugins = prev.fishPlugins // myPlugins;
 ```
 
-## Alternative (if nix run is not defined)
+### Two places for one package
+
+A package belongs in exactly one layer (`nix/lib/packages/shared.nix`,
+`nix/modules/linux/packages.nix`, `nix/modules/wsl/packages.nix`, ...).
+Duplicating it makes the two copies drift.
+
+### Unpinned or `builtins.getEnv` in flake outputs
+
+Flake evaluation is pure: no env vars, no `whoami`. Runtime values belong in an
+app script, not in `outputs`.
+
+## Adding a Package
+
+1. Put it in the narrowest layer that matches its platform scope.
+2. `nix flake check --no-build`.
+3. `nix run .#switch`.
+4. `which <package>` after the switch.
+
+## flake.lock
 
 ```bash
-nix flake update
+nix run .#update     # bump inputs
+git diff flake.lock
 ```
 
-## Build Verification
+Never hand-edit `flake.lock`; hashes come from the fetchers.
 
-```bash
-# nixpkgs overlay etc.
-nix build .#<target>
+## Principles
 
-# For home-manager (replace host with config name)
-home-manager switch --flake .#<host>
-```
-
-## Principles When Changing Code
-
-- **Respect the design**: Honor the existing Nix structure
-- **Self-review**: Never over-trust your own code — verify thoroughly
-- **Simplicity**: Prioritize readable code over complexity
-- **Reference**: When in doubt, refer to https://nix.dev/
-
-## Notes
-
-- Nix is declarative config management — be careful with side-effectful operations
-- Keep patches and overlays to a minimum
+- Respect the existing structure; small diffs over rewrites
+- Prefer readability over cleverness
+- Verify with evaluation before applying
+- Reference: https://nix.dev/ when unsure

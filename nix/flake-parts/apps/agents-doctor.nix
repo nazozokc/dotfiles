@@ -134,6 +134,12 @@ in
                           bad "ai-config: $key がありません"
                         fi
                       done
+
+                      if grep -q 'qwen3:1.7b' "$ai"; then
+                        ok "ai-config: 小モデル qwen3:1.7b"
+                      else
+                        bad "ai-config: qwen3:1.7b が ollamaModels にありません"
+                      fi
                       echo ""
 
                       # -----------------------------------------------------------------
@@ -153,10 +159,10 @@ in
                       check_json "opencode/tui.json" 'f: f."opencode/tui.json".text'
                        check_json "pi/agent/settings.json" 'f: f."pi/agent/settings.json".text'
                         check_json "pi/agent/mcp.json" 'f: f."pi/agent/mcp.json".text'
+                        check_json "pi/agent/models.json" 'f: f."pi/agent/models.json".text'
 
                         pi_settings=$(nix eval --raw --apply 'f: f."pi/agent/settings.json".text' "$hc.config.xdg.configFile" 2>/dev/null)
                         pi_keys=$(nix eval --raw --apply 'f: f."pi/agent/keybindings.json".text' "$hc.config.xdg.configFile" 2>/dev/null)
-                        pi_ext_dirs=$(nix eval --raw --apply 'f: builtins.toJSON (builtins.filter (k: builtins.substring 0 20 k == "pi/agent/extensions/") (builtins.attrNames f))' "$hc.config.xdg.configFile" 2>/dev/null)
 
                         # pi silently ignores unknown keybinding IDs, so drift here
                         # would look like a working config while doing nothing.
@@ -169,17 +175,33 @@ in
                           bad "pi keybindings: 未定義 ID があります"
                         fi
 
-                        # settings.extensions and the deployed extension dirs must agree.
-                        # shared/ is a library, not an extension: deliberately unregistered.
-                        if printf '%s\n' "$pi_settings" | ${jq} -e --argjson deployed "$pi_ext_dirs" '
-                          (.extensions | map(ltrimstr("./extensions/"))) as $registered
-                          | ($deployed | map(ltrimstr("pi/agent/extensions/"))) as $paths
-                          | (($registered - $paths) == []) and (($paths - $registered - ["shared"]) == [])
-                        ' >/dev/null 2>&1
-                        then
-                          ok "pi extensions: settings と配置先が一致"
-                        else
-                          bad "pi extensions: settings と配置先が一致しません"
+                        # settings.extensions と実体の一致。
+                        # shared/ はライブラリなので登録しない。
+                        registered=$(printf '%s\n' "$pi_settings" | ${jq} -r '.extensions[]')
+                        ext_ok=1
+                        for ext in $registered; do
+                          path="nix/modules/home/programs/pi/extensions/''${ext#./extensions/}"
+                          if [ ! -e "$path" ] && [ ! -e "$path.ts" ]; then
+                            bad "pi extensions: $path がありません"
+                            ext_ok=0
+                          fi
+                        done
+                        for d in nix/modules/home/programs/pi/extensions/*; do
+                          name=$(basename "$d")
+                          [ "$name" = "shared" ] && continue
+                          found=0
+                          for ext in $registered; do
+                            case "$ext" in
+                              "./extensions/$name"|"./extensions/$name.ts") found=1 ;;
+                            esac
+                          done
+                          if [ "$found" = 0 ]; then
+                            bad "pi extensions: $name が settings に登録されていません"
+                            ext_ok=0
+                          fi
+                        done
+                        if [ "$ext_ok" = 1 ]; then
+                          ok "pi extensions: settings と実体が一致"
                         fi
 
                         if printf '%s\n' "$pi_settings" | ${jq} -e '.packages | all(.[]; test("^npm:.+@[0-9]"))' >/dev/null 2>&1
@@ -194,6 +216,22 @@ in
                        # -----------------------------------------------------------------
                        echo "[4/5] subagent 定義"
                        roles_json=$(nix eval --file ./nix/lib/agent-roles.nix --raw --apply 'r: builtins.toJSON (builtins.listToAttrs (map (n: { name = n; value = { description = (builtins.getAttr n r).description; prompt = (builtins.getAttr n r).prompt; }; }) r.roles))' 2>/dev/null)
+
+                       # 小モデルは長いプロンプトに従えない。上限で頭打ちにする。
+                       for role in build plan explore scout review test; do
+                         len=$(nix eval --file ./nix/lib/agent-roles.nix --raw --apply "r: builtins.toString (builtins.stringLength r.$role.prompt)" 2>/dev/null || echo 0)
+                         if [ "$len" -le 800 ]; then
+                           ok "prompt 長: $role ($len)"
+                         else
+                           bad "prompt 長: $role が $len 文字 (800 以下にしてください)"
+                         fi
+                         slen=$(nix eval --file ./nix/lib/agent-roles.nix --raw --apply "r: builtins.toString (builtins.stringLength r.small.$role.prompt)" 2>/dev/null || echo 0)
+                         if [ "$slen" -le 400 ]; then
+                           ok "small prompt 長: $role ($slen)"
+                         else
+                           bad "small prompt 長: $role が $slen 文字 (400 以下にしてください)"
+                         fi
+                       done
 
                        # opencode: mode / permission.task / 共通 prompt の一致
                        oc=$(nix eval --raw --apply 'f: f."opencode/opencode.json".text' "$hc.config.xdg.configFile" 2>/dev/null)
@@ -210,6 +248,18 @@ in
                          ok "opencode: 4 subagent + 親の task glob + prompt"
                        else
                          bad "opencode: subagent 定義が共通ロールと一致しません"
+                       fi
+
+                       if printf '%s\n' "$oc" | ${jq} -e '
+                         .agent.small.mode == "primary"
+                         and .agent.small.model == "ollama/qwen3:1.7b"
+                         and (.agent.small.steps <= 10)
+                         and (.providers.ollama.settings.baseURL | contains("11434"))
+                       ' >/dev/null 2>&1
+                       then
+                         ok "opencode: small agent (qwen3:1.7b / 低 steps)"
+                       else
+                         bad "opencode: small agent の定義がありません"
                        fi
 
                        # claude-code: 6 ロールの frontmatter と prompt

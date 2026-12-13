@@ -11,47 +11,59 @@ description: When generating or writing code in any language
 - When generating boilerplate or scaffolding code
 - When implementing logic from a specification or description
 
-## Basic Rules
+## Procedure (follow in order)
 
-- **Ask before assuming**: If requirements are ambiguous or incomplete, ask the user before writing code
-- **Language-agnostic**: These rules apply to all languages unless a language-specific skill overrides them
-- **No placeholder logic**: Never write `// TODO: implement this` — either implement it or ask
+1. **Read** the target file and 2-3 nearby files. Match naming, imports, error style.
+2. **Search** for an existing utility that already does it. Do not duplicate.
+3. **Scope** the change to one behavior. If the request has several, do the first and ask.
+4. **Edit** the smallest possible region. One edit = one behavior.
+5. **Verify**: run the formatter, the language server / type checker, and the tests.
+6. **Fix** failures and rerun. After 3 failed attempts, stop and ask the user.
 
-## Project Conventions
+## Stop and Ask
 
-- Follow the file structure conventions already established in the target project — read existing files before writing new ones
-- For TypeScript projects: see ../typescript/SKILL.md
-- For Rust projects: see ../rust/SKILL.md
-- For Nix expressions: see ../nix/SKILL.md
-- For fish shell scripts: see ../shell/SKILL.md
+Ask instead of guessing when:
 
-## Before Writing Code
+- the spec is incomplete or contradictory
+- two valid approaches exist with different tradeoffs
+- the change would touch public APIs, migrations, or secrets
+- verification keeps failing
 
-- Read at least 2–3 existing files in the project to understand naming and style conventions
-- Check if a similar utility or function already exists — do not duplicate
-- If the target project has a lint config (`biome.json`, `.eslintrc`, `.luacheckrc`), check it first
+Never invent requirements. If it was not asked for, do not add it.
+
+## No Placeholders
+
+Never write `// TODO: implement this`, `pass  # later`, or `todo!()`.
+Either implement it, or ask.
 
 ## Error Handling
 
-- Always handle errors explicitly — never silently swallow them
-- Use language-appropriate patterns (e.g. `try/catch`, `Result`, `Option`, error return values)
-- Propagate errors to the caller unless there's a clear reason to handle locally
-- Never use empty catch blocks without a comment explaining why
+- Handle errors explicitly; never swallow them silently
+- Use the language idiom: `try/catch`, `Result`, `Option`, error return values
+- Propagate to the caller unless there is a clear reason to handle locally
+- An empty catch block is allowed only with a comment explaining why
 
 ## Comments and Documentation
 
-- Write a doc comment for every public function/method (purpose, params, return value)
-- Inline comments for non-obvious logic only — don't comment the obvious
-- Keep comments up-to-date with the code — outdated comments are worse than none
+- Doc comment on every public function (purpose, params, return)
+- Inline comments only for non-obvious logic
+- Keep comments true: an outdated comment is worse than none
 
-## When Something Is Unclear
+## Example Skeleton
 
-- If the spec is incomplete, ask the user for clarification before writing
-- If multiple valid approaches exist, present the options with tradeoffs and ask
-- Never invent requirements — if it wasn't asked for, don't add it
+```ts
+/** Returns the user or null when it does not exist. */
+export async function findUser(id: string): Promise<User | null> {
+  const row = await db.user.findUnique({ where: { id } });
+  return row ? toUser(row) : null;
+}
+```
+
+Points: a typed contract, one responsibility, and no hidden fallback.
 
 ## Related Skills
 
-- For TypeScript-specific rules, see ../typescript/SKILL.md
-- For Nix-specific rules, see ../nix/SKILL.md
-- For Neovim Lua config, see ../neovim/SKILL.md
+- TypeScript projects: ../typescript/SKILL.md
+- Rust projects: ../rust/SKILL.md
+- Nix expressions: ../nix/SKILL.md
+- fish shell scripts: ../shell/SKILL.md

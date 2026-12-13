@@ -4,6 +4,7 @@
 export type AgentMode =
   | "plan"
   | "build"
+  | "small"
   | "explore"
   | "scout"
   | "summary"

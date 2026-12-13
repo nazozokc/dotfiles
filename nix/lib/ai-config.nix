@@ -14,6 +14,7 @@
   ollamaModels = [
     "qwen2.5:0.5b"
     "qwen2.5-coder:1.5b"
+    "qwen3:1.7b"
     "nomic-embed-text"
   ];
 }

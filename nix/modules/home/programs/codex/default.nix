@@ -86,6 +86,17 @@ in
     config["mcp_servers"] = {**config.get("mcp_servers", {}), **mcp["mcp_servers"]}
     # subagent は 1 段だけ。max_threads は max_concurrent_threads_per_session の alias。
     config["agents"] = {**config.get("agents", {}), "max_threads": 6, "max_depth": 1}
+    # ローカル小モデル (qwen3:1.7b) 用のプロバイダとプロファイル。
+    # 既定モデルは変えない。使うときは `codex --profile small`。
+    config.setdefault("model_providers", {})["ollama"] = {
+        "name": "Ollama (local)",
+        "base_url": "http://127.0.0.1:11434/v1",
+        "wire_api": "chat",
+    }
+    config.setdefault("profiles", {})["small"] = {
+        "model": "qwen3:1.7b",
+        "model_provider": "ollama",
+    }
     with open(out_path, "wb") as f:
         tomli_w.dump(config, f)
     PY

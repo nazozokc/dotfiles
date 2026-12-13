@@ -32,6 +32,7 @@ import { join } from "node:path";
 
 import { planMode } from "./plan.ts";
 import { buildMode } from "./build.ts";
+import { smallMode } from "./small.ts";
 import { exploreMode } from "./explore.ts";
 import { scoutMode } from "./scout.ts";
 import { summaryMode } from "./summary.ts";
@@ -53,6 +54,7 @@ const SECTION = "agent_mode";
 const MODES: readonly ModeConfig[] = [
   planMode,
   buildMode,
+  smallMode,
   exploreMode,
   scoutMode,
   summaryMode,
@@ -205,7 +207,7 @@ export default function agentModesExtension(pi: ExtensionAPI): void {
 
   pi.registerCommand("agent-modes", {
     description:
-      "Show available agent modes (plan, build, dangerously-skip-permission, explore, scout, summary, title)",
+      "Show available agent modes (plan, build, small, dangerously-skip-permission, explore, scout, summary, title)",
     handler: async (_args, ctx) => {
       const list = MODES.map((m) => `${m.command} — ${m.description}`).join(
         "\n",

@@ -5,60 +5,77 @@ description: Guidelines when generating new Rust code, modules, crates, or tests
 
 # Rust Code Generation Guidelines
 
-## When to Use
+## Procedure
 
-- When creating a new Rust crate, module, or binary
-- When writing new functions, types, or tests in Rust
-- When extending or refactoring existing Rust code
+1. Read `Cargo.toml`, `rustfmt.toml`, `clippy.toml`, and 2-3 existing modules.
+2. Match local naming, module layout, and error types.
+3. Write the signature and doc comment first, then the body.
+4. Run the verification block before declaring done.
 
-## Basic Rules
+## Anti-patterns (with fixes)
 
-- **Read before writing**: inspect 2–3 existing modules and `Cargo.toml` first — follow local naming, module layout, and error types
-- **No placeholder logic**: never leave `todo!()`, `unimplemented!()`, or `// TODO: implement` — implement it or ask
-- **See ../code-gen/SKILL.md** for language-agnostic rules (ask when the spec is ambiguous, do not duplicate existing utilities)
+```rust
+// bad: panic on user input
+let port: u16 = args.port.parse().unwrap();
 
-## Project Layout
+// good: propagate with context
+let port: u16 = args.port.parse().context("invalid --port")?;
+```
 
-- Prefer a workspace with `crates/<name>/` for multi-binary projects; keep logic in `lib.rs`, CLI/IO wiring in `main.rs`
-- Keep core logic independent of config/CLI crates — pass plain values in, apply config at the boundary (never core → config)
-- Re-export the public API from `lib.rs`; do not expose internal modules unnecessarily
+```rust
+// bad: silently ignore an unknown value
+match status {
+    "active" => run(),
+    _ => Ok(()),
+}
+
+// good: fail closed
+match status {
+    "active" => run(),
+    other => bail!("unknown status: {other}"),
+}
+```
+
+```rust
+// bad: &String / &Vec<T> parameters
+fn sum(xs: &Vec<i32>) -> i32 { xs.iter().sum() }
+
+// good
+fn sum(xs: &[i32]) -> i32 { xs.iter().sum() }
+```
 
 ## Ownership and Types
 
-- Prefer `&[T]` / `&str` over `&Vec<T>` / `&String`; return owned values only at API boundaries
-- Use enums for closed sets of states instead of string comparisons — parse once at the boundary (`Status::parse(...)`) and branch with `matches!`
-- Keep a helper's string form consistent with any underlying identifier it doubles as (e.g. SQL column names)
-- Never widen an accepted input set beyond the source of truth — unknown values fall back to the documented legacy default, not to a broken value
+- Prefer `&[T]` / `&str` over `&Vec<T>` / `&String`; return owned values at API boundaries
+- Use enums for closed sets of states; parse once at the boundary, branch with `matches!`
 - Carry invariants in the type (`Option`, `Result`, newtypes) instead of booleans plus assumptions
+- Never widen an accepted input set beyond the source of truth
 
 ## Error Handling
 
-- `Result<T, E>` for fallible logic: `thiserror` for library/domain errors, `anyhow` for binary entry points only
-- No `unwrap()` / `expect()` in library code or on user input — tests and documented impossible invariants only
-- Handle every match arm explicitly; never silently swallow an unknown value with `Ok(())`
-- Fail closed on unknown config or marker values — return an error instead of guessing
-- Validate at the boundary (CLI args, config files, env vars); internal functions may assume validated inputs
+- `Result<T, E>`: `thiserror` for library/domain errors, `anyhow` only at binary entry points
+- No `unwrap()` / `expect()` in library code or on user input; tests and documented invariants only
+- Handle every match arm explicitly; no silent `Ok(())` for unknown values
+- Validate at the boundary (CLI args, config, env); internal functions may assume validated input
 
 ## Idiomatic Rust
 
-- Prefer iterators (`iter().filter(...)`, `.map()`, `.fold()`) over loops with `continue` guards when it reads clearly
-- Use `HashSet` for membership checks instead of `Vec::contains`
-- Pass owned `Vec<T>` by value to consuming functions instead of cloning each element
-- Use `?` for propagation; avoid nested `match` when `map_err` / `ok_or` says it better
-- Add `#[must_use]` to pure functions whose result is easy to ignore
-- Doc comments (`///`) on public items; inline comments only for non-obvious logic
+- Iterators over loops with `continue` guards when it reads clearly
+- `HashSet` for membership, not `Vec::contains`
+- Pass owned `Vec<T>` by value to consuming functions instead of cloning elements
+- `?` for propagation; `map_err` / `ok_or` instead of nested `match`
+- `#[must_use]` on pure functions whose result is easy to ignore
+- `///` on public items; inline comments only for non-obvious logic
 
 ## Testing
 
-- Unit tests in `#[cfg(test)] mod tests` beside the code; integration and CLI tests in `tests/`
+- Unit tests in `#[cfg(test)] mod tests` beside the code; integration/CLI tests in `tests/`
 - Every bug fix gets a named regression test describing the behavior
-- For CLI output parity, use golden fixtures and compare bytes
-- Keep test-only helpers out of the `pub` API — `clippy --all-targets` flags `dead_code` on `#[cfg(test)] pub fn`
-- Env-var-driven probes must no-op when unset so plain `cargo test` stays safe
+- Golden fixtures for CLI output parity
+- Keep test-only helpers out of `pub` API
+- Env-var probes must no-op when unset
 
-## Verification
-
-All must pass before declaring the work done:
+## Verify
 
 ```bash
 cargo fmt --all --check
@@ -66,16 +83,14 @@ cargo test --workspace
 cargo clippy --workspace --all-targets -- -D warnings
 ```
 
-- Fix every warning — no blanket `#[allow(...)]` unless the reason is documented in a comment
-- Read `clippy.toml` / `rustfmt.toml` before writing if the project has them
+- Fix every warning; no blanket `#[allow(...)]` without a documented reason
 
-## Dependencies and Release
+## Dependencies
 
-- Keep the dependency tree small — prefer `regex-lite` over `regex` when advanced features are unused
-- For distributed CLI binaries, consider `profile.release`: `lto = "fat"`, `codegen-units = 1`, `strip = "symbols"`; `panic = "abort"` only when there is no `catch_unwind` or panic hook
-- Avoid dependencies that force dynamic linking (e.g. `flate2` with `zlib`) when shipping static Linux binaries
+- Keep the tree small: `regex-lite` over `regex` when advanced features are unused
+- Avoid dependencies that force dynamic linking for static Linux binaries
 
 ## Related Skills
 
-- Language-agnostic generation rules: ../code-gen/SKILL.md
-- CLI tool conventions: ../cli/SKILL.md
+- Language-agnostic rules: ../code-gen/SKILL.md
+- CLI conventions: ../cli/SKILL.md

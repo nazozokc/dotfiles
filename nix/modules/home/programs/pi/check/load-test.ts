@@ -57,6 +57,7 @@ const expected = {
       "explore",
       "plan",
       "scout",
+      "small",
       "summary",
       "title",
     ],

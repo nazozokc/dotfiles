@@ -5,32 +5,92 @@ description: Guidelines when working on TypeScript/JS projects
 
 # TypeScript Development Guidelines
 
-## Basic Principles
+## Procedure
 
-- **Type safety first**: Avoid `any` — define types explicitly
-- **Never leave errors**: Address all TypeScript errors immediately
-- **Strict mode**: Use strict type checking whenever possible
+1. Read `package.json` / `tsconfig.json` / the lint config first.
+2. Write the type signature before the body.
+3. Run the checks below before declaring done.
 
-## Coding Conventions
+## Anti-patterns (with fixes)
 
-- Prefer explicit type declarations over relying on inference
-- Use `@types/*` packages for third-party type definitions
-- Use `typeof` or type guards for `unknown` types
-- Express optional properties with `?`
+### `any` erases the check
 
-## Error Handling Priority
+```ts
+// bad
+function parse(input: any) {
+  return input.value;
+}
 
-1. Fix type errors on the spot
-2. Resolve warnings whenever possible
-3. If a warning must remain, document the reason in a comment
+// good
+function parse(input: unknown) {
+  if (!isRecord(input) || typeof input.value !== "string") {
+    throw new Error("invalid input");
+  }
+  return input.value;
+}
+```
 
-## Lint / Format
+### Unchecked index access
 
-- If `biome.json` exists at project root, use `biome check`
-- Otherwise use `eslint . --ext .ts`
-- If neither exists, ask the user
+```ts
+// bad: items[0] is Item | undefined under noUncheckedIndexedAccess
+const first = items[0].name;
 
-## What to Verify
+// good
+const first = items[0];
+if (!first) return;
+use(first.name);
+```
 
-- Confirm no errors with `tsc --noEmit`
-- Check the project's lint rules before starting
+### Floating promise
+
+```ts
+// bad: rejection is lost
+saveUser(user);
+
+// good
+await saveUser(user);
+```
+
+### Non-null assertion instead of narrowing
+
+```ts
+// bad
+const el = document.querySelector("#app")!;
+
+// good
+const el = document.querySelector("#app");
+if (!el) throw new Error("#app not found");
+```
+
+### `enum` for a closed union
+
+Prefer `as const` objects or string unions unless the enum is already used.
+
+```ts
+const Status = { Idle: "idle", Busy: "busy" } as const;
+type Status = (typeof Status)[keyof typeof Status];
+```
+
+## Error Handling
+
+- Throw `Error` subclasses with context, not strings
+- In `catch (e)`, `e` is `unknown`: narrow before using
+- Do not catch to rethrow the same error; do not swallow
+
+## Verify
+
+```bash
+npx tsc --noEmit
+# lint: biome if biome.json exists, else eslint
+npx biome check .
+# tests
+npm test
+```
+
+- If the project has no lint config, ask the user which one to use
+- Fix every type error before moving on
+
+## Related Skills
+
+- Language-agnostic rules: ../code-gen/SKILL.md
