@@ -14,7 +14,7 @@ in
 {
   dotfiles.programs.opencode = {
     icon = "🧠";
-    note = "agent / LSP / MCP";
+    note = "agent / LSP / MCP / hooks";
   };
 
   xdg.configFile = {
@@ -35,6 +35,13 @@ in
       };
 
       permission = permConfig.opencode;
+
+      # 全エージェント共通の hook ディスパッチャへイベントを流すローカル plugin。
+      # 本体は opencode/plugins/agent-hooks/index.ts、
+      # ディスパッチャは nix/modules/home/programs/agent-hooks が提供する。
+      plugins = [
+        "${dotfilesDir}/opencode/plugins/agent-hooks"
+      ];
 
       # mode を省略すると primary 扱いになり、built-in の subagent (explore/general)
       # を上書きしたり「subagent のつもりが primary」になったりする。全定義で明示する。

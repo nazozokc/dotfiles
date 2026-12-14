@@ -39,11 +39,79 @@ let
   );
 
   python = pkgs.python3.withPackages (p: [ p.tomli-w ]);
+
+  # lifecycle hooks は共通ディスパッチャ `agent-hook` に流す
+  # (nix/modules/home/programs/agent-hooks が提供)。
+  hookCommand = event: "agent-hook --agent codex --event ${event}";
+  codexHooks = {
+    SessionStart = [
+      {
+        hooks = [
+          {
+            type = "command";
+            command = hookCommand "session-start";
+          }
+        ];
+      }
+    ];
+    UserPromptSubmit = [
+      {
+        hooks = [
+          {
+            type = "command";
+            command = hookCommand "prompt-submit";
+          }
+        ];
+      }
+    ];
+    PostToolUse = [
+      {
+        hooks = [
+          {
+            type = "command";
+            command = hookCommand "tool-after";
+            async = true;
+          }
+        ];
+      }
+    ];
+    PermissionRequest = [
+      {
+        hooks = [
+          {
+            type = "command";
+            command = hookCommand "attention";
+          }
+        ];
+      }
+    ];
+    Stop = [
+      {
+        hooks = [
+          {
+            type = "command";
+            command = hookCommand "turn-end";
+          }
+        ];
+      }
+    ];
+    SessionEnd = [
+      {
+        hooks = [
+          {
+            type = "command";
+            command = hookCommand "session-end";
+            timeout = 3;
+          }
+        ];
+      }
+    ];
+  };
 in
 {
   dotfiles.programs.codex = {
     icon = "🧩";
-    note = "グローバル AGENTS.md + MCP + 6 agents";
+    note = "グローバル AGENTS.md + MCP + 6 agents + hooks";
   };
 
   # グローバル指示: agent-memoryの保存ルールを毎セッション読み込ませる
@@ -102,5 +170,61 @@ in
     PY
         mv "$tmp" "$config"
         chmod 600 "$config"
+  '';
+
+  # ~/.codex/hooks.json は Codex 自身も trust の状態 (enabled / trusted_hash /
+  # trusted_content_hash) を書き込むため、symlink にせず activation でマージする。
+  # hook 定義が変わると trust が落ち、Codex の /hooks で再承認が必要になる。
+  home.activation.codexHooks = lib.hm.dag.entryAfter [ "codexMcp" ] ''
+    hooks_config="${homeDir}/.codex/hooks.json"
+    mkdir -p "$(dirname "$hooks_config")"
+    ${python}/bin/python3 - "$hooks_config" '${builtins.toJSON codexHooks}' <<'PY'
+    import json
+    import os
+    import sys
+
+    path, desired_json = sys.argv[1:3]
+    desired = json.loads(desired_json)
+
+    data = {}
+    if os.path.exists(path):
+        try:
+            with open(path) as f:
+                data = json.load(f)
+        except (json.JSONDecodeError, UnicodeDecodeError):
+            data = {}
+
+    data.setdefault("description", "Lifecycle hooks managed by nazozokc/dotfiles")
+    hooks = data.setdefault("hooks", {})
+
+    for event, groups in desired.items():
+        # 既存の trust 状態を command 単位で引き継ぐ
+        previous = {}
+        for group in hooks.get(event, []):
+            for handler in group.get("hooks", []):
+                if "command" in handler:
+                    previous[handler["command"]] = handler
+
+        merged = []
+        for group in groups:
+            new_group = {k: v for k, v in group.items() if k != "hooks"}
+            new_group["hooks"] = []
+            for handler in group["hooks"]:
+                old = previous.get(handler.get("command", ""))
+                if old:
+                    for key in ("enabled", "trusted_hash", "trusted_content_hash"):
+                        if key in old:
+                            handler[key] = old[key]
+                new_group["hooks"].append(handler)
+            merged.append(new_group)
+        hooks[event] = merged
+
+    tmp = path + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump(data, f, indent=2)
+        f.write("\n")
+    os.replace(tmp, path)
+    PY
+    chmod 600 "$hooks_config"
   '';
 }

@@ -19,6 +19,7 @@ _:
     ./programs/yazi
     ./programs/jujutsu
     ./programs/sops
+    ./programs/agent-hooks
     ./programs/opencode
     ./programs/claude-code
     ./programs/codex

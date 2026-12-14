@@ -41,8 +41,75 @@ let
     }) roles.roles
   );
 
+  # lifecycle hooks は共通ディスパッチャ `agent-hook` に流す
+  # (nix/modules/home/programs/agent-hooks が提供)。
+  hookCommand = event: "agent-hook --agent claude --event ${event}";
+  claudeHooks = {
+    SessionStart = [
+      {
+        hooks = [
+          {
+            type = "command";
+            command = hookCommand "session-start";
+          }
+        ];
+      }
+    ];
+    UserPromptSubmit = [
+      {
+        hooks = [
+          {
+            type = "command";
+            command = hookCommand "prompt-submit";
+          }
+        ];
+      }
+    ];
+    PostToolUse = [
+      {
+        hooks = [
+          {
+            type = "command";
+            command = hookCommand "tool-after";
+          }
+        ];
+      }
+    ];
+    Notification = [
+      {
+        hooks = [
+          {
+            type = "command";
+            command = hookCommand "attention";
+          }
+        ];
+      }
+    ];
+    Stop = [
+      {
+        hooks = [
+          {
+            type = "command";
+            command = hookCommand "turn-end";
+          }
+        ];
+      }
+    ];
+    SessionEnd = [
+      {
+        hooks = [
+          {
+            type = "command";
+            command = hookCommand "session-end";
+          }
+        ];
+      }
+    ];
+  };
+
   settings = {
     permissions = permConfig.claudeCode;
+    hooks = claudeHooks;
   };
 in
 {

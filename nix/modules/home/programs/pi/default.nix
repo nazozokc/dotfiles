@@ -6,7 +6,7 @@ in
 {
   dotfiles.programs.pi = {
     icon = "🥧";
-    note = "settings / keybindings / codex-usage / editor / nazozokc-pi / agent-modes / parallel-agents / git";
+    note = "settings / keybindings / codex-usage / editor / nazozokc-pi / agent-modes / parallel-agents / git / agent-hooks";
   };
 
   imports = [

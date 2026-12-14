@@ -295,6 +295,7 @@ nix/
 │   │   │   ├── treefmt.nix            # treefmt (nix flake パーツ)
 │   │   │   └── wsl.nix               # WSL 向けパッケージ (category ラッパー)
 │   │   └── programs/                  # プログラム設定 (programs-common.nix 経由)
+│   │       ├── agent-hooks/           # 全エージェント共通の hook ディスパッチャ
 │   │       ├── bat/                   # bat (CLI ファイルビューア)
 │   │       ├── bun/                   # bun (BUN_INSTALL 系を XDG 準拠に固定)
 │   │       ├── claude-code/           # Claude Code
@@ -580,6 +581,23 @@ agent-skills-nix の source registry (`registry/sources/*.nix` + npins) は
 5. `nix run .#agents-doctor -- --no-check` で drift を確認する。
 
 起動中のエージェントは旧定義のままなので、再起動して新規セッションを開くこと。
+
+### agent-hooks (共通 lifecycle hook)
+
+opencode / Claude Code / Codex / pi の lifecycle event を 1 つのディスパッチャ
+`agent-hook` に集約する。実体は `hooks/agent-hook.sh` で、
+`nix/modules/home/programs/agent-hooks` が `writeShellApplication` として PATH に出す。
+
+- 各アダプタはエージェント固有の payload を stdin で渡すだけ:
+  - opencode: `opencode/plugins/agent-hooks/index.ts` (V2 plugin, `plugins` で読み込む)
+  - Claude Code: `settings.json` の `hooks`
+  - Codex: `~/.codex/hooks.json` (activation でマージ。Codex 自身が書き込む trust 状態は保持する)
+  - pi: `pi/extensions/agent-hooks`
+- 正規化イベント: `session-start` / `prompt-submit` / `tool-after` / `attention` / `turn-end` / `session-end`
+- 既定の行動:
+  - `turn-end` / `attention` でデスクトップ通知 (`notify-send`、macOS は `osascript`)
+  - 全イベントを `${XDG_STATE_HOME:-~/.local/state}/agent-hooks/events.jsonl` に追記 (5 MiB で 1 世代ローテート)
+- Codex の hook は初回だけ `/hooks` で trust 承認が必要。
 
 ### agents-doctor (`apps.agents-doctor`)
 
