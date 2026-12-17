@@ -16,17 +16,17 @@ agent=""
 event=""
 while [ "$#" -gt 0 ]; do
   case "$1" in
-    --agent)
-      agent="${2:-}"
-      shift 2
-      ;;
-    --event)
-      event="${2:-}"
-      shift 2
-      ;;
-    *)
-      shift
-      ;;
+  --agent)
+    agent="${2:-}"
+    shift 2
+    ;;
+  --event)
+    event="${2:-}"
+    shift 2
+    ;;
+  *)
+    shift
+    ;;
   esac
 done
 
@@ -96,12 +96,12 @@ notify() {
 }
 
 case "$event" in
-  turn-end)
-    notify "$agent: 完了" "${message:-${project:-$PWD}}" normal
-    ;;
-  attention)
-    notify "$agent: 確認待ち" "${message:-${project:-$PWD}}" critical
-    ;;
+turn-end)
+  notify "$agent: 完了" "${message:-${project:-$PWD}}" normal
+  ;;
+attention)
+  notify "$agent: 確認待ち" "${message:-${project:-$PWD}}" critical
+  ;;
 esac
 
 exit 0

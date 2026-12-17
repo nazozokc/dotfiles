@@ -31,9 +31,8 @@ export default Plugin.define({
         types: ["session.idle"],
         signal: controller.signal,
       })) {
-        const props = (
-          event as { properties?: { sessionID?: string } }
-        ).properties;
+        const props = (event as { properties?: { sessionID?: string } })
+          .properties;
         emit("turn-end", { session_id: props?.sessionID ?? "", cwd });
       }
     })();

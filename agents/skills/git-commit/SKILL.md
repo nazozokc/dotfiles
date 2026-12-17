@@ -32,14 +32,14 @@ Use the same `<type>` as the commit message, followed by a short kebab-case summ
 <type>/<short-summary>
 ```
 
-| type       | example branch                     |
-| ---------- | ---------------------------------- |
-| `feat`     | `feat/neovim-telescope-config`      |
-| `fix`      | `fix/fish-greeting-display`         |
-| `refactor` | `refactor/home-manager-modules`     |
-| `docs`     | `docs/git-commit-skill`             |
-| `chore`    | `chore/update-flake-lock`           |
-| `style`    | `style/format-nix-files`            |
+| type       | example branch                  |
+| ---------- | ------------------------------- |
+| `feat`     | `feat/neovim-telescope-config`  |
+| `fix`      | `fix/fish-greeting-display`     |
+| `refactor` | `refactor/home-manager-modules` |
+| `docs`     | `docs/git-commit-skill`         |
+| `chore`    | `chore/update-flake-lock`       |
+| `style`    | `style/format-nix-files`        |
 
 - Lowercase, kebab-case, English only
 - Keep it short but specific to the change
