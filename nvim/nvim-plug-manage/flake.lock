@@ -819,11 +819,11 @@
     "mini.nvim": {
       "flake": false,
       "locked": {
-        "lastModified": 1797349117,
-        "narHash": "sha256-3OSW38b8osX9r4ELkd2H21FFx9i4zfe2GznRpfzshQc=",
+        "lastModified": 1797511579,
+        "narHash": "sha256-gNo7kIfRKtPPrehBPpp+7AV4pojbH+CgcQ0o400aEHk=",
         "owner": "nvim-mini",
         "repo": "mini.nvim",
-        "rev": "40384662369322a4f7dfa9323f91e8b0b17b33f0",
+        "rev": "f611abdd2ce4fc5851ff971b914848c98054fe46",
         "type": "github"
       },
       "original": {
@@ -2274,11 +2274,11 @@
     "vscode-js-debug": {
       "flake": false,
       "locked": {
-        "lastModified": 1797460228,
-        "narHash": "sha256-4c6hKb33IEfqrfRP3puXxb1Or3cURpaaqgAImyEoaSU=",
+        "lastModified": 1797536086,
+        "narHash": "sha256-7VK1rb+dL5CjhPUc6CV5li7dH8M287p8iG1++hwcvys=",
         "owner": "microsoft",
         "repo": "vscode-js-debug",
-        "rev": "17dc2477f0e79c0137dee2ef396092d0c7510b61",
+        "rev": "ff0798a49e202ae2b687c561564f3139564d184a",
         "type": "github"
       },
       "original": {
