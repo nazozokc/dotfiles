@@ -8,7 +8,7 @@ in
 {
   dotfiles.programs.vscode = {
     icon = "🟦";
-    note = "Catppuccin / 19 拡張 / userSettings 同期";
+    note = "Catppuccin / 18 拡張 / userSettings 同期";
   };
 
   programs.vscode = {
@@ -22,7 +22,6 @@ in
         catppuccin.catppuccin-vsc
         vscode-icons-team.vscode-icons
         # AI
-        github.copilot
         github.copilot-chat
         # Language support
         jnoortheen.nix-ide
