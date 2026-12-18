@@ -2274,11 +2274,11 @@
     "vscode-js-debug": {
       "flake": false,
       "locked": {
-        "lastModified": 1797536086,
-        "narHash": "sha256-7VK1rb+dL5CjhPUc6CV5li7dH8M287p8iG1++hwcvys=",
+        "lastModified": 1797626579,
+        "narHash": "sha256-dQ6TXxuAtWYmidLUuBFgP/k+dc3BmzDYO0uNgJcLEVM=",
         "owner": "microsoft",
         "repo": "vscode-js-debug",
-        "rev": "ff0798a49e202ae2b687c561564f3139564d184a",
+        "rev": "bf3664f1cfa320dcc1de6fc988518b86281b683f",
         "type": "github"
       },
       "original": {
