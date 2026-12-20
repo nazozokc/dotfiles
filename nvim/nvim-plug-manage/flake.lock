@@ -675,11 +675,11 @@
     "lspsaga.nvim": {
       "flake": false,
       "locked": {
-        "lastModified": 1796969723,
-        "narHash": "sha256-aZH1Ry9jYRV8i7+Ba6yWe42xTTBkzpOFcvkHaExJ5hw=",
+        "lastModified": 1797723557,
+        "narHash": "sha256-1s03z87KEnJg470aR9zoBsTgjuW6VaOSXrMnqUYC5EQ=",
         "owner": "nvimdev",
         "repo": "lspsaga.nvim",
-        "rev": "509a0f9ff1f9f976cdab2744393af4a265dca7d5",
+        "rev": "c7bd0de9c3eae7dbf4951ae0fecd8d763c98bad1",
         "type": "github"
       },
       "original": {
