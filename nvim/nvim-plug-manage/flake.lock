@@ -1219,11 +1219,11 @@
     "nvim-lspconfig": {
       "flake": false,
       "locked": {
-        "lastModified": 1797472888,
-        "narHash": "sha256-7IMGECXlBc6icomhfLHE7F5yf/faQCVDVwqWwcHxWQI=",
+        "lastModified": 1797780389,
+        "narHash": "sha256-51Edh2sUZIvmIyTIuZkgJ9ZPPmEqDGf/F48Z79XW+ow=",
         "owner": "neovim",
         "repo": "nvim-lspconfig",
-        "rev": "6658acf2ccc5234cc779207df69e0c82abb6b5f4",
+        "rev": "69e09c3172550c5c345ebdde6e57e9967733c0d9",
         "type": "github"
       },
       "original": {
