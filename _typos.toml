@@ -10,6 +10,8 @@ localed = "localed"
 # ts-enviroment — fish function 名 (abbr.fish)。ユーザーが呼んでいる識別子なので
 # lint のためにリネームしない。直すなら別途 user-facing な変更として行う
 enviroment = "enviroment"
+# RM_VALU / RM_VALD — QMK RGB matrix のキーコード
+VALU = "VALU"
 
 [default.extend-identifiers]
 # :enew — Neovim 組み込みコマンド (barbar / snacks のキーマップ)
