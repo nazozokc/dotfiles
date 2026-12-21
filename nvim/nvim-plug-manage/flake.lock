@@ -323,11 +323,11 @@
     "dropbar.nvim": {
       "flake": false,
       "locked": {
-        "lastModified": 1795882768,
-        "narHash": "sha256-1j+92MuUmtXyE6zpxe7nRf9CMeJ9oedy7XUzcOmojaU=",
+        "lastModified": 1797852482,
+        "narHash": "sha256-TO52sw0ue14bm1j95r2QIEkMELZ+GySl/gyvg7kwm5g=",
         "owner": "Bekaboo",
         "repo": "dropbar.nvim",
-        "rev": "3b82a6fe9a3b600c7f897df90a562ff44f58f4f5",
+        "rev": "11df183526125bfd723ec8531c8dca908d898952",
         "type": "github"
       },
       "original": {
@@ -515,11 +515,11 @@
     "hlchunk.nvim": {
       "flake": false,
       "locked": {
-        "lastModified": 1786015006,
-        "narHash": "sha256-1ltHngFFCpbsU+k4osyjl4FKXn0AX7bLz+pCG9My+ac=",
+        "lastModified": 1797853403,
+        "narHash": "sha256-5/hlLrCJrTrE+EsDaoqDAS/hEXXb7sfTF8q7ZYwU854=",
         "owner": "shellRaining",
         "repo": "hlchunk.nvim",
-        "rev": "4ddc056e4ca45f1c7dc6aa21935df710b263b1aa",
+        "rev": "df7664738472f1299d9840dbc026319aae3d47d5",
         "type": "github"
       },
       "original": {
@@ -2322,11 +2322,11 @@
     "yazi.nvim": {
       "flake": false,
       "locked": {
-        "lastModified": 1797800768,
-        "narHash": "sha256-XwqGpgvLoCY6knU3PLUsHhqnS8UWD+Py82xtCdhHYVU=",
+        "lastModified": 1797828555,
+        "narHash": "sha256-kyHcFA9PnBHK29BxypoPPgp67r/wBE5y0qTjXhqAmS0=",
         "owner": "mikavilpas",
         "repo": "yazi.nvim",
-        "rev": "e896620e1527e0b98f58d31bb9866604695fd4b1",
+        "rev": "add9cc7ac3614e2a020f3966784215018975262e",
         "type": "github"
       },
       "original": {
