@@ -1,4 +1,3 @@
-
 /*
 Copyright 2019 @foostan
 Copyright 2020 Drashna Jaelre <@drashna>
@@ -23,115 +22,79 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     // --------------------------------------------------------
 
     [0] = LAYOUT_split_3x6_3_ex2(
-        KC_ESC, KC_Q, KC_W, KC_E, KC_R, KC_T, KC_BSPC,
-        KC_BSPC, KC_Y, KC_U, KC_I, KC_O, KC_P, KC_BSPC,
+        KC_ESC, KC_Q, KC_W, KC_E, KC_R, KC_T, KC_BSPC, KC_BSPC, KC_Y, KC_U,
+        KC_I, KC_O, KC_P, KC_BSPC,
 
-        LCTL_T(KC_TAB), KC_A, KC_S,
-        MT(MOD_LCTL | MOD_LSFT, KC_D),
-        LCTL_T(KC_F), KC_G, LGUI(KC_SPC),
+        LCTL_T(KC_TAB), KC_A, KC_S, MT(MOD_LCTL | MOD_LSFT, KC_D), LCTL_T(KC_F),
+        KC_G, LGUI(KC_SPC),
 
-        LGUI(KC_SPC), KC_H, CTL_T(KC_J),
-        MT(MOD_RCTL | MOD_RSFT, KC_K),
-        KC_L, KC_SEMICOLON, KC_QUOTE,
+        LGUI(KC_SPC), KC_H, CTL_T(KC_J), MT(MOD_RCTL | MOD_RSFT, KC_K), KC_L,
+        KC_SEMICOLON, KC_QUOTE,
 
-        KC_LEFT, KC_Z, KC_X, KC_C, KC_V, KC_B,
-        KC_N, KC_M, KC_COMM, KC_DOT, LGUI(KC_SPC), KC_RIGHT,
+        KC_LEFT, KC_Z, KC_X, KC_C, KC_V, KC_B, KC_N, KC_M, KC_COMM, KC_DOT,
+        LGUI(KC_SPC), KC_RIGHT,
 
-        KC_LGUI, LT(1, KC_ESC), KC_SPC,
-        KC_ENT, LT(2, KC_LGUI), KC_RALT
-    ),
+        KC_LGUI, LT(1, KC_ESC), KC_SPC, KC_ENT, LT(2, KC_LGUI), KC_RALT),
 
     // --------------------------------------------------------
     // Layer 1: Numbers / Symbols
     // --------------------------------------------------------
 
     [1] = LAYOUT_split_3x6_3_ex2(
-        KC_TAB, KC_1, KC_2, KC_LBRC,
-        LSFT(KC_1), LSFT(KC_SLASH), KC_BSPC,
+        KC_TAB, KC_1, KC_2, KC_LBRC, LSFT(KC_1), LSFT(KC_SLASH), KC_BSPC,
 
-        KC_BSPC, KC_KP_EQUAL, KC_KP_MINUS,
-        KC_KP_PLUS, KC_KP_ASTERISK,
+        KC_BSPC, KC_KP_EQUAL, KC_KP_MINUS, KC_KP_PLUS, KC_KP_ASTERISK,
         KC_KP_SLASH, KC_GRV,
 
-        KC_TAB, KC_1, KC_2, KC_3,
-        KC_4, KC_5, KC_LALT,
+        KC_TAB, KC_1, KC_2, KC_3, KC_4, KC_5, KC_LALT,
 
-        KC_LALT, KC_6, KC_7, KC_8,
-        KC_9, KC_0, KC_BSPC,
+        KC_LALT, KC_6, KC_7, KC_8, KC_9, KC_0, KC_BSPC,
 
-        KC_LSFT, XXXXXXX,
-        LSFT(KC_COMMA), LSFT(KC_8),
-        KC_RBRC, LSFT(KC_RBRC),
+        KC_LSFT, XXXXXXX, LSFT(KC_COMMA), LSFT(KC_8), KC_RBRC, LSFT(KC_RBRC),
 
-        LSFT(KC_BSLS), KC_BSLS,
-        LSFT(KC_9), LSFT(KC_DOT),
-        XXXXXXX, XXXXXXX,
+        LSFT(KC_BSLS), KC_BSLS, LSFT(KC_9), LSFT(KC_DOT), XXXXXXX, XXXXXXX,
 
-        KC_LGUI, KC_ESC, KC_TRNS,
-        KC_TRNS, MO(3), KC_RALT
-    ),
+        KC_LGUI, KC_ESC, KC_TRNS, KC_TRNS, MO(3), KC_RALT),
 
     // --------------------------------------------------------
     // Layer 2: Function / Symbols
     // --------------------------------------------------------
 
     [2] = LAYOUT_split_3x6_3_ex2(
-        KC_F1, KC_F2, KC_F3, KC_F4, KC_F5, KC_F6,
-        XXXXXXX,
+        KC_F1, KC_F2, KC_F3, KC_F4, KC_F5, KC_F6, XXXXXXX,
 
-        KC_PRINT_SCREEN, KC_CIRC, KC_AMPR,
-        KC_ASTR, KC_LPRN, KC_RPRN, KC_BSPC,
+        KC_PRINT_SCREEN, KC_CIRC, KC_AMPR, KC_ASTR, KC_LPRN, KC_RPRN, KC_BSPC,
 
-        KC_F7, KC_F8, KC_F9,
-        LSFT(KC_6), KC_AMPR, LSFT(KC_3),
-        XXXXXXX,
+        KC_F7, KC_F8, KC_F9, LSFT(KC_6), KC_AMPR, LSFT(KC_3), XXXXXXX,
 
-        XXXXXXX, KC_LEFT, KC_DOWN, KC_UP,
-        KC_RIGHT, KC_BSLS, KC_GRV,
+        XXXXXXX, KC_LEFT, KC_DOWN, KC_UP, KC_RIGHT, KC_BSLS, KC_GRV,
 
-        KC_LSFT, XXXXXXX, XXXXXXX,
-        XXXXXXX, XXXXXXX, XXXXXXX,
+        KC_LSFT, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
 
-        KC_UNDS, KC_PLUS, KC_LCBR,
-        KC_RCBR, KC_PIPE, KC_TILD,
+        KC_UNDS, KC_PLUS, KC_LCBR, KC_RCBR, KC_PIPE, KC_TILD,
 
-        KC_LGUI, MO(3), KC_TRNS,
-        KC_TRNS, KC_ENT, KC_RALT
-    ),
+        KC_LGUI, MO(3), KC_TRNS, KC_TRNS, KC_ENT, KC_RALT),
 
     // --------------------------------------------------------
     // Layer 3: Mouse / System / Media
     // --------------------------------------------------------
 
     [3] = LAYOUT_split_3x6_3_ex2(
-        KC_F1, KC_F2, KC_F3, KC_F4, KC_F5, KC_F6,
-        KC_BRIGHTNESS_UP,
+        KC_F1, KC_F2, KC_F3, KC_F4, KC_F5, KC_F6, KC_BRIGHTNESS_UP,
 
-        KC_AUDIO_VOL_UP, QK_MOUSE_WHEEL_UP,
-        QK_MOUSE_BUTTON_1, QK_MOUSE_BUTTON_2,
-        KC_LPRN, KC_SYSTEM_WAKE, KC_SYSTEM_POWER,
+        KC_AUDIO_VOL_UP, QK_MOUSE_WHEEL_UP, QK_MOUSE_BUTTON_1,
+        QK_MOUSE_BUTTON_2, KC_LPRN, KC_SYSTEM_WAKE, KC_SYSTEM_POWER,
 
-        KC_F7, KC_F8, KC_F9, KC_F10, KC_F11, KC_F12,
-        KC_BRIGHTNESS_DOWN,
+        KC_F7, KC_F8, KC_F9, KC_F10, KC_F11, KC_F12, KC_BRIGHTNESS_DOWN,
 
-        KC_AUDIO_VOL_DOWN,
-        QK_MOUSE_CURSOR_LEFT,
-        QK_MOUSE_CURSOR_DOWN,
-        QK_MOUSE_CURSOR_UP,
-        QK_MOUSE_CURSOR_RIGHT,
-        KC_BSLS, KC_GRV,
+        KC_AUDIO_VOL_DOWN, QK_MOUSE_CURSOR_LEFT, QK_MOUSE_CURSOR_DOWN,
+        QK_MOUSE_CURSOR_UP, QK_MOUSE_CURSOR_RIGHT, KC_BSLS, KC_GRV,
 
-        KC_MEDIA_PLAY_PAUSE,
-        RM_HUED, RM_SATD, RM_VALD,
-        XXXXXXX, XXXXXXX,
+        KC_MEDIA_PLAY_PAUSE, RM_HUED, RM_SATD, RM_VALD, XXXXXXX, XXXXXXX,
 
-        QK_MOUSE_WHEEL_DOWN,
-        XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
+        QK_MOUSE_WHEEL_DOWN, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
 
-        KC_LGUI, KC_TRNS, KC_TRNS,
-        KC_TRNS, KC_TRNS, KC_RALT
-    )
-};
+        KC_LGUI, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_RALT)};
 
 // ============================================================
 // Encoder Map
@@ -140,33 +103,37 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 #ifdef ENCODER_MAP_ENABLE
 
 const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
-    [0] = {
-        ENCODER_CCW_CW(KC_VOLD, KC_VOLU),
-        ENCODER_CCW_CW(KC_MPRV, KC_MNXT),
-        ENCODER_CCW_CW(RM_VALD, RM_VALU),
-        ENCODER_CCW_CW(KC_RGHT, KC_LEFT),
-    },
+    [0] =
+        {
+            ENCODER_CCW_CW(KC_VOLD, KC_VOLU),
+            ENCODER_CCW_CW(KC_MPRV, KC_MNXT),
+            ENCODER_CCW_CW(RM_VALD, RM_VALU),
+            ENCODER_CCW_CW(KC_RGHT, KC_LEFT),
+        },
 
-    [1] = {
-        ENCODER_CCW_CW(KC_VOLD, KC_VOLU),
-        ENCODER_CCW_CW(KC_MPRV, KC_MNXT),
-        ENCODER_CCW_CW(RM_VALD, RM_VALU),
-        ENCODER_CCW_CW(KC_RGHT, KC_LEFT),
-    },
+    [1] =
+        {
+            ENCODER_CCW_CW(KC_VOLD, KC_VOLU),
+            ENCODER_CCW_CW(KC_MPRV, KC_MNXT),
+            ENCODER_CCW_CW(RM_VALD, RM_VALU),
+            ENCODER_CCW_CW(KC_RGHT, KC_LEFT),
+        },
 
-    [2] = {
-        ENCODER_CCW_CW(KC_VOLD, KC_VOLU),
-        ENCODER_CCW_CW(KC_MPRV, KC_MNXT),
-        ENCODER_CCW_CW(RM_VALD, RM_VALU),
-        ENCODER_CCW_CW(KC_RGHT, KC_LEFT),
-    },
+    [2] =
+        {
+            ENCODER_CCW_CW(KC_VOLD, KC_VOLU),
+            ENCODER_CCW_CW(KC_MPRV, KC_MNXT),
+            ENCODER_CCW_CW(RM_VALD, RM_VALU),
+            ENCODER_CCW_CW(KC_RGHT, KC_LEFT),
+        },
 
-    [3] = {
-        ENCODER_CCW_CW(KC_VOLD, KC_VOLU),
-        ENCODER_CCW_CW(KC_MPRV, KC_MNXT),
-        ENCODER_CCW_CW(RM_VALD, RM_VALU),
-        ENCODER_CCW_CW(KC_RGHT, KC_LEFT),
-    },
+    [3] =
+        {
+            ENCODER_CCW_CW(KC_VOLD, KC_VOLU),
+            ENCODER_CCW_CW(KC_MPRV, KC_MNXT),
+            ENCODER_CCW_CW(RM_VALD, RM_VALU),
+            ENCODER_CCW_CW(KC_RGHT, KC_LEFT),
+        },
 };
 
 #endif
@@ -176,7 +143,7 @@ const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
 // ============================================================
 
 void keyboard_post_init_user(void) {
-    rgb_matrix_enable_noeeprom();
-    rgb_matrix_mode_noeeprom(RGB_MATRIX_SOLID_COLOR);
-    rgb_matrix_sethsv_noeeprom(HSV_WHITE);
+  rgb_matrix_enable_noeeprom();
+  rgb_matrix_mode_noeeprom(RGB_MATRIX_SOLID_COLOR);
+  rgb_matrix_sethsv_noeeprom(HSV_WHITE);
 }
