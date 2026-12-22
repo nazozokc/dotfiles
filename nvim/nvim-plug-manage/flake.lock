@@ -515,11 +515,11 @@
     "hlchunk.nvim": {
       "flake": false,
       "locked": {
-        "lastModified": 1797853403,
-        "narHash": "sha256-5/hlLrCJrTrE+EsDaoqDAS/hEXXb7sfTF8q7ZYwU854=",
+        "lastModified": 1797945031,
+        "narHash": "sha256-xZeajSTccCLSmp8shgRQHXwAj+lsWy9aH3qZtsNovmw=",
         "owner": "shellRaining",
         "repo": "hlchunk.nvim",
-        "rev": "df7664738472f1299d9840dbc026319aae3d47d5",
+        "rev": "7ed70ad9e0e46fb33fda1e483ec28d8de380d5e8",
         "type": "github"
       },
       "original": {
@@ -819,11 +819,11 @@
     "mini.nvim": {
       "flake": false,
       "locked": {
-        "lastModified": 1797588249,
-        "narHash": "sha256-3RbpRiHCWggRyUjLs1Up7cGtQa3zoVMYBfMZejBcRCg=",
+        "lastModified": 1797933246,
+        "narHash": "sha256-V58CeVrcHvz8KE/T7RclIz/gcqk2R+3ZNLKCvbcAuWs=",
         "owner": "nvim-mini",
         "repo": "mini.nvim",
-        "rev": "e94284c2a9f0aeda0b3f84c2f60b34b871e07ac7",
+        "rev": "0ba9b9911720938f22d7c0bbdd6fd116888f6ddd",
         "type": "github"
       },
       "original": {
@@ -1347,11 +1347,11 @@
     "nvim-treesitter": {
       "flake": false,
       "locked": {
-        "lastModified": 1797894194,
-        "narHash": "sha256-DIPbB9e4ELd8OwcCtWWiBRjwt2Oh1M7gtaEZ5tFrd8Y=",
+        "lastModified": 1797932727,
+        "narHash": "sha256-SuLnlmogwUQVMNZ4IPFIv8Fc2NX9IrGEMrw/tP6u93M=",
         "owner": "nvim-treesitter",
         "repo": "nvim-treesitter",
-        "rev": "7691d6af4e970f33c80369e25bd151c62b21d04d",
+        "rev": "adb5e8f64e96dd372bc77aab5fdab6bc7544fef0",
         "type": "github"
       },
       "original": {
@@ -1363,11 +1363,11 @@
     "nvim-treesitter-context": {
       "flake": false,
       "locked": {
-        "lastModified": 1797870814,
-        "narHash": "sha256-RHviaH8HOwLxyhs5C2kI24TCMyJIl0vV2iRm8qqCt/o=",
+        "lastModified": 1797933252,
+        "narHash": "sha256-lAAty1jRNBm85cVmwpGhlHi6OUh2DBmHQsYz+2zIcjU=",
         "owner": "nvim-treesitter",
         "repo": "nvim-treesitter-context",
-        "rev": "9606338fcfa98093a17146567ca1a7dfc06fa999",
+        "rev": "31ec3ecf0e9b3b62d6e725e4aeba5c4d19699800",
         "type": "github"
       },
       "original": {
