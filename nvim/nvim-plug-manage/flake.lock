@@ -1571,11 +1571,11 @@
     "project.nvim": {
       "flake": false,
       "locked": {
-        "lastModified": 1797642636,
-        "narHash": "sha256-0KlgMp5wGS5yVU46Wapj37hG5EpLnFyFR2VljPbkCfo=",
+        "lastModified": 1797911206,
+        "narHash": "sha256-jj+CLLtEhDdxOCAWupa77SswcHMhAM1lYsLQCz0mwx0=",
         "owner": "DrKJeff16",
         "repo": "project.nvim",
-        "rev": "852e888aa7bbb8715c11fbd1e242f409212a3491",
+        "rev": "f62fabe8e0831b2b5bca44ff6647c45a1ca257b9",
         "type": "github"
       },
       "original": {
@@ -1794,11 +1794,11 @@
     "rustaceanvim": {
       "flake": false,
       "locked": {
-        "lastModified": 1797812765,
-        "narHash": "sha256-7iVONVhBI8LhZHbHd6jcaEUAwMqiONtWWiNDyo4faTg=",
+        "lastModified": 1797898994,
+        "narHash": "sha256-29Abjbj95LTE84I96cjJzCLX6X0iiVSEnzF4M+wTHwY=",
         "owner": "mrcjkb",
         "repo": "rustaceanvim",
-        "rev": "cf246298eb02a506a4bdfbce69100b6760b20687",
+        "rev": "535785df9fd31ebbe4cf6756625d030bd5efb81f",
         "type": "github"
       },
       "original": {
