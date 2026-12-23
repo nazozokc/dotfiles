@@ -1347,11 +1347,11 @@
     "nvim-treesitter": {
       "flake": false,
       "locked": {
-        "lastModified": 1797978581,
-        "narHash": "sha256-LPXfQeSjCPmB8lNcrXpUkwfy5ynsWgCLm82MPOwCNYs=",
+        "lastModified": 1798029994,
+        "narHash": "sha256-MgHE2qlAz9kYv8DTkPVtir5sHVZA1Cy1KQ03R5QblEo=",
         "owner": "nvim-treesitter",
         "repo": "nvim-treesitter",
-        "rev": "bd2f04e914c14758628908b07439165861055615",
+        "rev": "ddf3ac0b968a1d440eada8870ffcbdd0a2b9ecca",
         "type": "github"
       },
       "original": {
@@ -2322,11 +2322,11 @@
     "yazi.nvim": {
       "flake": false,
       "locked": {
-        "lastModified": 1797990028,
-        "narHash": "sha256-yly+N/wnDFjC/UHkpgBCpLhTnnqFRGL3f0BHSimtLZQ=",
+        "lastModified": 1798006006,
+        "narHash": "sha256-BkrpwLBJ6W1WY58etsjR/YY8hlaARJeI5y5L5tH5EfA=",
         "owner": "mikavilpas",
         "repo": "yazi.nvim",
-        "rev": "1fe42de50a69393d4cf08ec363b9bdc9717d6961",
+        "rev": "263bd9c69e1642e5ed414f61069cde13fb769d0c",
         "type": "github"
       },
       "original": {
