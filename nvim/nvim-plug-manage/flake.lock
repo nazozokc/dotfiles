@@ -1347,11 +1347,11 @@
     "nvim-treesitter": {
       "flake": false,
       "locked": {
-        "lastModified": 1798029994,
-        "narHash": "sha256-MgHE2qlAz9kYv8DTkPVtir5sHVZA1Cy1KQ03R5QblEo=",
+        "lastModified": 1798042067,
+        "narHash": "sha256-6VYPisRbcpHC6VNGb9Ur0X4rrLOBKHbMlxJ9FO/s5K8=",
         "owner": "nvim-treesitter",
         "repo": "nvim-treesitter",
-        "rev": "ddf3ac0b968a1d440eada8870ffcbdd0a2b9ecca",
+        "rev": "0ea9b65612c28ea189430686c57c37df9b0b9551",
         "type": "github"
       },
       "original": {
@@ -1507,11 +1507,11 @@
     "opencode.nvim": {
       "flake": false,
       "locked": {
-        "lastModified": 1797892863,
-        "narHash": "sha256-NNq/i7vXdo4i2+D9AUw8I2iGlGUM0twGnku51hLZAJI=",
+        "lastModified": 1798042017,
+        "narHash": "sha256-nrK+s2nPGoUaMliDglupJMOrMyER/IPb34Vb7PFKVgY=",
         "owner": "nickjvandyke",
         "repo": "opencode.nvim",
-        "rev": "c944a699f88c02e6025b1caf275b111595ec19ff",
+        "rev": "538cabf2f94fec9e7113faa641d2109b376f41ef",
         "type": "github"
       },
       "original": {
@@ -2226,11 +2226,11 @@
     "vim-test": {
       "flake": false,
       "locked": {
-        "lastModified": 1797977205,
-        "narHash": "sha256-HhOsddvlUZWv4gMYWn263CmemLHQxqG8ovmlH2xxBZY=",
+        "lastModified": 1798052422,
+        "narHash": "sha256-PM7K57Tqirh7Hji6zUaY+XeL/ULvvI8rlBipJWAozmY=",
         "owner": "vim-test",
         "repo": "vim-test",
-        "rev": "d542dfb3f2092434a8a9fd33a719c3554a35398e",
+        "rev": "594b7c4293a6967cc47e7e02163a0588929d3cb7",
         "type": "github"
       },
       "original": {
