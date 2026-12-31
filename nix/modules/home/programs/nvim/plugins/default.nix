@@ -76,7 +76,10 @@ let
       ''
         cp -r ${fetch l}/. "$out"
         chmod -R u+w "$out"
-        if [ -d "$out/doc" ]; then
+        # doc/ があっても *.txt (ヘルプファイル) が無いプラグインでは
+        # Neovim 0.13 の :helptags が E151: No match で失敗するため、
+        # 対象ファイルが存在するときだけ実行する。
+        if [ -d "$out/doc" ] && [ -n "$(find "$out/doc" -name '*.txt' -print -quit)" ]; then
           HOME="$TMPDIR" ${pkgs.neovim-unwrapped}/bin/nvim \
             -N -u NONE -i NONE -n -E -s -V1 -c "helptags $out/doc" +quit!
         fi
