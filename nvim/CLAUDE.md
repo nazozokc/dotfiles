@@ -56,7 +56,7 @@ nix/modules/home/programs/nvim/plugins/default.nix  lock から farm (symlink �
   `dev.path` / `dev.fallback` を組み立てる。
   - 設定あり → プラグインは全部 farm から解決 (`_.is_local`)
   - 未設定 → 従来の git clone bootstrap にフォールバック
-- プラグインを追加する手順は `nix/AGENTS.md` の「Neovim プラグイン管理」を参照。
+- プラグインを追加する手順は `nix/README.md` の「Neovim プラグイン管理」を参照。
 
 ### 更新
 
