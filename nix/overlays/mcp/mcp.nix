@@ -97,8 +97,14 @@ let
   # Codex は command / url の有無で transport を決めるので type キーは不要。
   toCodex = server: builtins.removeAttrs (toClaudeCode server) [ "type" ];
 
-  # Pi 1.x は stdio / http をエイリアスとして受け付ける。起動時に接続させる。
-  toPi = server: toClaudeCode server // { lifecycle = "eager"; };
+  # Pi は exposure でツールの見せ方を決める。codemode ならツール定義を
+  # 直接宣言させず、必要な時だけ codemode スクリプトから呼べる。
+  toPi =
+    server:
+    toClaudeCode server
+    // {
+      exposure = "codemode";
+    };
 in
 {
   inherit servers;
