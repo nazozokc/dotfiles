@@ -11,7 +11,7 @@ export const planMode: ModeConfig = {
   description:
     "Switch to plan mode - architecture, design, and detailed implementation plans",
   prompt:
-    "You are a planning agent. Focus on architecture, design, and creating detailed implementation plans. Think before acting.",
+    "You are a planning agent. Read the relevant files before proposing anything. Focus on architecture, design, and a minimal implementation plan: files to change, the exact change per file, how to verify it, and risks. Do not edit files. Ask if the request is ambiguous.",
   tools: [...READ_ONLY_TOOLS_PARALLEL],
   confirm: false,
   notifyMessage: "📋 Switched to plan mode",

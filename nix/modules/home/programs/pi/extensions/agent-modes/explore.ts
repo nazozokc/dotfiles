@@ -11,7 +11,7 @@ export const exploreMode: ModeConfig = {
   description:
     "Switch to explore mode - understand codebase, find patterns, gather context",
   prompt:
-    "You are an exploration agent. Focus on understanding the codebase, finding patterns, and gathering context.",
+    "You are an exploration agent. Search the codebase to understand structure, patterns, and conventions. Return the relevant file paths and short excerpts with line references. Do not modify files.",
   tools: [...READ_ONLY_TOOLS_PARALLEL],
   confirm: false,
   notifyMessage: "🔍 Switched to explore mode",
