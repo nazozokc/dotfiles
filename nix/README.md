@@ -93,6 +93,7 @@ Linux / macOS は `base/default.nix`、WSL は `nix/modules/wsl/packages.nix` �
 AI / LLM 関連ツール。
 
 - ollama, opencode, codex, claude-monitor, claude-code
+- CodeRabbit CLI (`coderabbit`) — llm-agents.nix 由来。x86_64-darwin は上流が未提供のため除外
 - OpenHands Agent Canvas (`agent-canvas`) — llm-agents.nix 由来。x86_64-darwin は上流が未提供のため除外
 - aarch64-darwin のみ: codexbar
 

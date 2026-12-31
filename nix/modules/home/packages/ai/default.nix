@@ -14,6 +14,11 @@ with pkgs;
   codexbar
 ]
 
+++ lib.optionals (coderabbit-cli != null) [
+  # CodeRabbit CLI (llm-agents.nix 由来 / x86_64-darwin は未提供)
+  coderabbit-cli
+]
+
 ++ lib.optionals (openhands-agent-canvas != null) [
   # OpenHands Agent Canvas (llm-agents.nix 由来 / x86_64-darwin は未提供)
   openhands-agent-canvas
