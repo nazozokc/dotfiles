@@ -36,6 +36,15 @@ _final: prev: {
         nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ prev.pkg-config ];
         buildInputs = (old.buildInputs or [ ]) ++ [ prev.zstd ];
       });
+
+      # fastmcp 3.4.7 は pinned 依存の API 変化で
+      # tests/server/auth/test_oauth_proxy_storage.py::TestOAuthProxyStorage::test_storage_data_structure
+      # が落ちる (復活条件: 依存更新で通るようになったら削除)
+      fastmcp = pyPrev.fastmcp.overridePythonAttrs (old: {
+        disabledTests = (old.disabledTests or [ ]) ++ [
+          "test_storage_data_structure"
+        ];
+      });
     })
   ];
 }
