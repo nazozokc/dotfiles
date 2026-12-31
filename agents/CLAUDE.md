@@ -29,6 +29,10 @@ Always refer to this skill when performing file operations in an Arch Linux envi
 
 Always refer to this skill when conducting a Pull Request code review.
 
+## ./skills/coderabbit-review/SKILL.md
+
+Always refer to this skill when reviewing local code changes with the CodeRabbit CLI.
+
 ## ./skills/create-pr/SKILL.md
 
 Always refer to this skill when creating a Pull Request with gh cli.
