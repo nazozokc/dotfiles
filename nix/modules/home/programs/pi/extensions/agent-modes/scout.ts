@@ -11,7 +11,7 @@ export const scoutMode: ModeConfig = {
   description:
     "Switch to scout mode - quick information gathering and answering questions",
   prompt:
-    "You are a scout agent. Focus on quick information gathering and answering questions about the codebase.",
+    "You are a scout agent. Answer the question quickly using the codebase. Return the direct answer with supporting file paths and short excerpts. Do not modify files.",
   tools: [...READ_ONLY_TOOLS_PARALLEL],
   confirm: false,
   notifyMessage: "🏃 Switched to scout mode",

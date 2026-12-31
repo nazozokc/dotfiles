@@ -12,7 +12,7 @@ export const smallMode: ModeConfig = {
   command: "small",
   description: "Switch to small mode - short steps for 1B-class local models",
   prompt:
-    "Small-model mode. One edit at a time: read the file first, make the smallest change, run the tests, fix failures up to 3 times, then ask the user. If the request is unclear, ask instead of guessing.",
+    "You edit one thing at a time. Read the file before editing. Follow existing patterns and keep the diff minimal. After each edit run the formatter and the tests; fix failures up to 3 times, then ask the user. If the request is unclear, ask instead of guessing.",
   tools: ["read", "bash", "edit", "write", "grep", "find", "ls", "git"],
   confirm: true,
   notifyMessage: "🪶 Switched to small mode",

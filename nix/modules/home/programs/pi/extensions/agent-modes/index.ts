@@ -22,12 +22,12 @@
  * The footer indicator is the source of truth: it is always visible, so the
  * active mode never has to be guessed from a transient notification.
  */
+import { getAgentDir } from "@earendil-works/pi-coding-agent";
 import type {
   ExtensionAPI,
   ExtensionContext,
 } from "@earendil-works/pi-coding-agent";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { homedir } from "node:os";
 import { join } from "node:path";
 
 import { planMode } from "./plan.ts";
@@ -85,13 +85,14 @@ function statusText(ctx: ExtensionContext, name: string): string {
 }
 
 export default function agentModesExtension(pi: ExtensionAPI): void {
-  const statePath = join(homedir(), ".pi", "agent", "state.json");
+  // キャッシュせず呼び出し時に解決する (getAgentDir は PI_CODING_AGENT_DIR を読む)
+  const statePath = (): string => join(getAgentDir(), "state.json");
 
   const persist = async (ctx: ExtensionContext): Promise<void> => {
     try {
-      await mkdir(join(homedir(), ".pi", "agent"), { recursive: true });
+      await mkdir(getAgentDir(), { recursive: true });
       await writeFile(
-        statePath,
+        statePath(),
         JSON.stringify({
           model: ctx.model
             ? { provider: ctx.model.provider, id: ctx.model.id }
@@ -138,7 +139,7 @@ export default function agentModesExtension(pi: ExtensionAPI): void {
     if (restored) return;
     restored = true;
     try {
-      const saved = JSON.parse(await readFile(statePath, "utf8")) as {
+      const saved = JSON.parse(await readFile(statePath(), "utf8")) as {
         model?: { provider: string; id: string } | null;
         thinkingLevel?: string;
         mode?: AgentMode | null;

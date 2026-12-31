@@ -19,10 +19,9 @@ in
   # 実体が別々の store path に分かれ、起動時に module not found になる。
   xdg.configFile."pi/agent/extensions".source = ./extensions;
 
-  # グローバル指示
-  home.file.".pi/agent/AGENTS.md" = {
-    source = link "${dotfilesDir}/pi/AGENTS.md";
-  };
+  # グローバル指示。pi は agentDir (= PI_CODING_AGENT_DIR) 直下の
+  # AGENTS.md を全セッションに注入する。~/.pi/agent に置くと読まれない。
+  xdg.configFile."pi/agent/AGENTS.md".source = link "${dotfilesDir}/pi/AGENTS.md";
 
   home.sessionVariables = {
     PI_CODING_AGENT_DIR = "${config.xdg.configHome}/pi/agent";

@@ -48,6 +48,18 @@ in
         "./extensions/agent-hooks"
       ];
       defaultThinkingLevel = "low";
+      # 既定の reserveTokens (16384) は小モデルの contextWindow (8192) を
+      # 超えて常時 compaction になるため、モデル単位で下げる。
+      compaction.modelOverrides."ollama/qwen3:1.7b" = {
+        reserveTokens = 2048;
+        keepRecentTokens = 2048;
+      };
+      # キャッシュミス・compaction の浪費を可視化する。
+      notices = {
+        cacheMisses = true;
+        compactionCosts = true;
+        cacheWarming = true;
+      };
       theme = "system";
       quietStartup = "header";
       tuiMode = "regular";
