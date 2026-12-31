@@ -189,7 +189,7 @@
           case "$(basename "$d")" in
             "All Users"|"Default"|"Default User"|"Public") continue ;;
           esac
-          if [[ -e "$d/.wslconfig" || -d "$d/AppData" ]]; then
+          if [[ -e "$d/.wslconfig" ]]; then
             profile="''${d%/}"
             break
           fi
