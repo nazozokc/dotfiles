@@ -78,7 +78,7 @@ in
           "main"
           "develop"
         ];
-        skipHookPrefix = "WIP";
+        skipHookPrefixes = "WIP";
         autoFetch = true;
         autoRefresh = true;
         autoForwardBranches = "onlyMainBranches";
