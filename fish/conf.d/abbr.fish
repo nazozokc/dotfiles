@@ -16,7 +16,7 @@ if command -q eza
 end
 
 # 複雑なコマンドは function として定義
-function ts-enviroment
+function ts-environment
     npm i typescript tsx esbuild @types/node @types/express $argv
 end
 
