@@ -93,9 +93,19 @@ in
           order = "topo-order";
           showGraph = "always";
         };
-        branchLogCmd = "git log --pretty=format:\"%Cgreen%h %Creset%cd %Cblue[%cn] %Creset%s%C(yellow)%d%C(reset)\" --graph --date=relative --decorate {{branchName}} --";
-        allBranchesLogCmds = [
-          "git log --pretty=format:\"%Cgreen%h %Creset%cd %Cblue[%cn] %Creset%s%C(yellow)%d%C(reset)\" --graph --date=relative --decorate --all"
+        branchLogs = [
+          { }
+          {
+            customLogCommand = "git log --pretty=format:\"%Cgreen%h %Creset%cd %Cblue[%cn] %Creset%s%C(yellow)%d%C(reset)\" --graph --date=relative --decorate {{branchName}} --";
+            wrapLines = false;
+          }
+        ];
+        allBranchesLogs = [
+          { }
+          {
+            customLogCommand = "git log --pretty=format:\"%Cgreen%h %Creset%cd %Cblue[%cn] %Creset%s%C(yellow)%d%C(reset)\" --graph --date=relative --decorate --all";
+            wrapLines = false;
+          }
         ];
         localBranchSortOrder = "date";
         remoteBranchSortOrder = "date";

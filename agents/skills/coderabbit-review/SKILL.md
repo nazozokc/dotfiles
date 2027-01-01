@@ -33,6 +33,7 @@ description: Use CodeRabbit CLI to review local code changes, triage findings, f
      ```
 
    - Do not use `--committed` unless the user specifically wants committed changes reviewed.
+
 2. **Confirm review completion**
    - Read the complete agent output, including the completion event and process exit code.
    - Exit code `1` means the review failed or was incomplete; do not treat partial findings as a completed review. Report the failure and retry only if the cause is actionable.
