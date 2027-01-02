@@ -1347,11 +1347,11 @@
     "nvim-treesitter": {
       "flake": false,
       "locked": {
-        "lastModified": 1798810866,
-        "narHash": "sha256-NtBN70O/Yw8LxdPYIkg9cZpLlidrETOYv+UYLlOMAX8=",
+        "lastModified": 1798882548,
+        "narHash": "sha256-MvvZFAe7ylZd6m6DcUruiegp3GUXDP4/Vq9PohxDg7k=",
         "owner": "nvim-treesitter",
         "repo": "nvim-treesitter",
-        "rev": "3ca18ed2ea06d79102f9996e06551a5af2ec1814",
+        "rev": "5f350119167fba19886f44a6361cf3b5379b8682",
         "type": "github"
       },
       "original": {
@@ -1571,11 +1571,11 @@
     "project.nvim": {
       "flake": false,
       "locked": {
-        "lastModified": 1798641648,
-        "narHash": "sha256-39SZNZD3HZklXuIM647IV4RpIfWv5yZNCznkx7c0NLc=",
+        "lastModified": 1798876186,
+        "narHash": "sha256-HWt8xvdNkVvJA4qN3JDvmB4FB/DdUPFLUIWqtUdFQrk=",
         "owner": "DrKJeff16",
         "repo": "project.nvim",
-        "rev": "8ced8be8996fc39ff5748d8f3fa7ea2f6c1d02cf",
+        "rev": "f7afc85248db9b1f69263c6ecb67e9cc0814b55a",
         "type": "github"
       },
       "original": {
@@ -1635,11 +1635,11 @@
     "render-markdown.nvim": {
       "flake": false,
       "locked": {
-        "lastModified": 1798298760,
-        "narHash": "sha256-Vy58sVqZB2/TTu24OxfQHmvHwgdGoXpYmGxfxouuEFo=",
+        "lastModified": 1798877156,
+        "narHash": "sha256-8l+kVS/HbgRatNjxAij5avz/TOB9jXAx/xJsDD4Dy+I=",
         "owner": "MeanderingProgrammer",
         "repo": "render-markdown.nvim",
-        "rev": "980585a14875971b375d7736e1ac35152834fce0",
+        "rev": "be730c90324bd2bd39af1e1b9cb5453cbde223fd",
         "type": "github"
       },
       "original": {
@@ -2322,11 +2322,11 @@
     "yazi.nvim": {
       "flake": false,
       "locked": {
-        "lastModified": 1798728930,
-        "narHash": "sha256-qgFRuORy0D+VRR0JX/J8dtt+0r/b/XJl9ZzFLTMpfaU=",
+        "lastModified": 1798871652,
+        "narHash": "sha256-wii4y7yHFjSuc/VfGRxaYae64ZoTz4G7LTkFDS7c/44=",
         "owner": "mikavilpas",
         "repo": "yazi.nvim",
-        "rev": "7ef79c6d36cd0c83605f9eefcfc0ac8f0d3fdbc2",
+        "rev": "7b3e0ce697db811497ae0e85bb94e677a84299b9",
         "type": "github"
       },
       "original": {
