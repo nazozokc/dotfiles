@@ -1794,11 +1794,11 @@
     "rustaceanvim": {
       "flake": false,
       "locked": {
-        "lastModified": 1798676581,
-        "narHash": "sha256-ya+klJioZ6IKz1nYBNBNvwDDsy79rN/FEGq7fb1zPM0=",
+        "lastModified": 1798849280,
+        "narHash": "sha256-NoDryWYGPEl73J7GeX9zcl4il6Di9hLsJbPduaqOItk=",
         "owner": "mrcjkb",
         "repo": "rustaceanvim",
-        "rev": "87801409845ef176e131896b551c4245ea6b64d4",
+        "rev": "81562b89912eba5368b0ae87f5e0df011ddc7429",
         "type": "github"
       },
       "original": {
