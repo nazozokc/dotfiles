@@ -23,3 +23,8 @@ with pkgs;
   # OpenHands Agent Canvas (llm-agents.nix 由来 / x86_64-darwin は未提供)
   openhands-agent-canvas
 ]
+
+++ lib.optionals (hermes-agent != null) [
+  # HERMÈS Agent (llm-agents.nix 由来 / x86_64-darwin は未提供)
+  hermes-agent
+]

@@ -14,4 +14,8 @@ _final: prev: {
   # x86_64-darwin は上流が packages を出していないため null にする (利用側で除外)。
   openhands-agent-canvas =
     prev._llm-agents.packages.${prev.stdenv.hostPlatform.system}.openhands-agent-canvas or null;
+
+  # HERMÈS Agent (NousResearch) も llm-agents.nix 由来。
+  # x86_64-darwin は上流が packages を出していないため null にする (利用側で除外)。
+  hermes-agent = prev._llm-agents.packages.${prev.stdenv.hostPlatform.system}.hermes-agent or null;
 }
